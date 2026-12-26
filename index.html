@@ -90,7 +90,8 @@ $('stickerSize').oninput=()=>{if(selectedSticker>=0){stickers[selectedSticker].s
 $('removeSticker').onclick=()=>{if(selectedSticker>=0){stickers.splice(selectedSticker,1);selectedSticker=stickers.length-1;draw()}};
 $('clearStickers').onclick=()=>{stickers=[];selectedSticker=-1;draw()};
 const canvas=$('result');
-function canvasPoint(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvascanvas.addEventListener('pointerdown',e=>{const p=canvasPoint(e);let best=-1,dist=Infinity;stickers.forEach((st,i)=>{const d=Math.hypot(st.x-p.x,st.y-p.y);if(d<Math.max(42,st.size*.8)&&d<dist){best=i;dist=d}});if(best>=0){e.preventDefault();selectedSticker=best;dragSticker=best;$('stickerSize').value=stickers[best].size;canvas.setPointerCapture(e.pointerId);draw()}});
+function canvasPoint(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}}
+canvas.addEventListener('pointerdown',e=>{const p=canvasPoint(e);let best=-1,dist=Infinity;stickers.forEach((st,i)=>{const d=Math.hypot(st.x-p.x,st.y-p.y);if(d<Math.max(42,st.size*.8)&&d<dist){best=i;dist=d}});if(best>=0){e.preventDefault();selectedSticker=best;dragSticker=best;$('stickerSize').value=stickers[best].size;canvas.setPointerCapture(e.pointerId);draw()}});
 canvas.addEventListener('pointermove',e=>{if(dragSticker<0)return;e.preventDefault();const p=canvasPoint(e);stickers[dragSticker].x=p.x;stickers[dragSticker].y=p.y;draw()});
 const stopStickerDrag=()=>{dragSticker=-1};canvas.addEventListener('pointerup',stopStickerDrag);canvas.addEventListener('pointercancel',stopStickerDrag);$('download').onclick=()=>{let a=document.createElement('a');a.download='oby-photobooth.png';a.href=$('result').toDataURL('image/png');a.click()};window.addEventListener('pagehide',stopTracks);$('liveFrame').classList.add('hidden');renderGallery();
 })();
