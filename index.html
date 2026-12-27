@@ -210,7 +210,7 @@ if(['oval','arch','circles','heart','ticket','story','mini','mosaic','tilt','kaw
         ctx.fillStyle=ink;ctx.textAlign='center';ctx.font='bold 15px monospace';ctx.fillText('ADMIT ONE  /  PHOTO',x+w/2,y+h+30);
       }else if(['kawaii','flower','cloud','ribbon'].includes(layout)){
         const palettes={kawaii:{paper:'#ffe6ee',edge:'#e99ab5',accent:'#c96d91',decoration:'♡'},flower:{paper:'#fff1d9',edge:'#e5a5a5',accent:'#b77e68',decoration:'✿'},cloud:{paper:'#e4f2f8',edge:'#a9cfdf',accent:'#6d9fb4',decoration:'☁'},ribbon:{paper:'#f8e0e9',edge:'#d99ab2',accent:'#a95e7c',decoration:'🎀'}};
-        const theme=palettes[layout],frameX=x-10,frameY=y-10,frameW=w+20,frameH=h+70;
+        const theme=palettes[layout],frameX=x-10,frameY=y-10,frameW=w+20,frameH=h+48;
         ctx.save();ctx.shadowColor='rgba(40,30,20,.16)';ctx.shadowBlur=14;ctx.shadowOffsetY=5;ctx.fillStyle=theme.paper;ctx.beginPath();ctx.roundRect(frameX,frameY,frameW,frameH,layout==='cloud'?28:layout==='flower'?18:12);ctx.fill();ctx.restore();
         ctx.save();ctx.beginPath();ctx.roundRect(x,y,w,h,layout==='cloud'?20:layout==='flower'?12:7);ctx.clip();crop(images[i],x,y,w,h);ctx.restore();
         ctx.save();ctx.strokeStyle=theme.edge;ctx.lineWidth=layout==='flower'?5:4;ctx.setLineDash(layout==='flower'?[3,7]:[]);ctx.beginPath();ctx.roundRect(x-2,y-2,w+4,h+4,layout==='cloud'?20:layout==='flower'?12:7);ctx.stroke();ctx.setLineDash([]);
@@ -220,7 +220,7 @@ if(['oval','arch','circles','heart','ticket','story','mini','mosaic','tilt','kaw
         if(layout==='cloud'){ctx.font='26px "Apple Color Emoji","Segoe UI Emoji",sans-serif';ctx.fillText('☁',frameX+22,frameY+18);ctx.fillText('☁',frameX+frameW-22,frameY+18)}
         if(layout==='ribbon'){ctx.font='32px "Apple Color Emoji","Segoe UI Emoji",sans-serif';ctx.fillText('🎀',frameX+frameW/2,frameY+17)}
         ctx.restore();
-        if(caption)paintCaption(caption,frameX+10,y+h+8,frameW-20,42,theme.accent,18);
+        if(caption)paintCaption(caption,frameX+10,y+h+2,frameW-20,34,theme.accent,18);
       }else drawPhoto(images[i],x,y,w,h,i,layout);
       if(layout==='arch'){ctx.fillStyle=ink;ctx.font='13px Arial';ctx.textAlign='center';ctx.fillText('ARCHIVE  /  '+String(i+1).padStart(2,'0'),x+w/2,y+h+27)}
       if(layout==='mini'){ctx.fillStyle=ink;ctx.font='12px monospace';ctx.textAlign='center';ctx.fillText('MINI PRINT  /  '+String(i+1).padStart(2,'0'),x+w/2,y+h+26)}
