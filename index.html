@@ -30,9 +30,31 @@
 .camera-stage video.on{display:block}.camera-placeholder{text-align:center;font:20px var(--serif);color:#eee}.camera-placeholder small{display:block;font:10px var(--sans);color:#aaa;margin-top:10px}.camera-top{position:absolute;top:13px;left:14px;right:14px;display:flex;justify-content:space-between;font-size:7px;letter-spacing:.15em;pointer-events:none}.count{position:absolute;inset:0;display:grid;place-items:center;font:120px var(--serif);text-shadow:0 2px 15px #000;pointer-events:none}.camera-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 0}.camera-controls label,.panel-label{font-size:8px;letter-spacing:.13em;color:var(--muted);font-weight:700}.camera-controls select,.editor-controls select,.editor-controls input{padding:10px;border:1px solid var(--line);background:white;font-size:10px}.shutter{width:60px;height:60px;border:1px solid var(--ink);border-radius:50%;background:transparent;display:grid;place-items:center;cursor:pointer}.shutter span{width:45px;height:45px;border-radius:50%;background:var(--ink);border:4px solid #f6f4ef;outline:1px solid var(--ink)}.gallery-head{display:flex;justify-content:space-between;align-items:center}.gallery-head h3{font:24px var(--serif);margin:5px 0}.gallery{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:17px 0;max-height:380px;overflow:auto}.shot{position:relative;background:white;padding:5px 5px 20px}.shot img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.shot small{font-size:7px}.shot button{position:absolute;right:7px;top:7px;border:0;border-radius:50%;background:#222d;color:white;width:22px;height:22px;cursor:pointer}.empty{grid-column:1/-1;border:1px dashed #c9c3b8;text-align:center;padding:45px 10px;color:#999;font-size:10px;line-height:1.8}.editor{padding:75px 0}.editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}.canvas-wrap{background:#e9e5dc;padding:15px;display:grid;place-items:start center;max-height:none;overflow:visible;min-width:0}.canvas-wrap canvas{width:min(100%,360px);height:auto;box-shadow:0 5px 25px #2222;touch-action:pan-y;user-select:none;-webkit-user-select:none}.editor-controls{background:#eeece6;padding:22px}.editor-controls label{display:block;margin:0 0 10px;font-size:8px;letter-spacing:.14em;color:var(--muted);font-weight:700}.control{padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--line)}.options{display:flex;flex-wrap:wrap;gap:6px}.options button{border:1px solid var(--line);background:#f6f4ef;padding:10px;font-size:9px;cursor:pointer}.options button.active{background:var(--ink);color:white}.editor-controls input,.editor-controls select{width:100%}.notice{font-size:9px;color:var(--muted);line-height:1.7}.footer{background:var(--ink);color:var(--paper);padding:55px 7%;text-align:center}.footer p{font-size:8px;letter-spacing:.16em;color:#bbb}.status{min-height:18px;font-size:9px;color:#a04f43;line-height:1.6}.hidden{display:none!important}
 @media(max-width:760px){.site-header{padding:0 5%}.nav a:not(.nav-cta){display:none}.hero{grid-template-columns:1fr;padding:55px 0;gap:15px}.art{min-height:320px}.steps{grid-template-columns:1fr}.templates{grid-template-columns:1fr 1fr}.studio-grid,.editor-grid{grid-template-columns:1fr}.studio{padding:45px 0}.camera-stage{aspect-ratio:3/4}.gallery{grid-template-columns:repeat(3,1fr)}.section{padding:65px 0}}@media(max-width:420px){.templates{gap:9px}.template{padding:10px}.preview{height:130px}.camera-controls{gap:6px}.camera-controls label{font-size:7px}.shutter{width:54px;height:54px}.shutter span{width:41px;height:41px}}
 
+
+/* Rich, lightweight motion design */
+.scroll-progress{position:fixed;z-index:10000;top:0;left:0;width:100%;height:3px;pointer-events:none;background:var(--rose);transform:scaleX(0);transform-origin:left center}
+.art{overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#f8f5ef 0,#ece9e1 68%)}
+.art:before,.art:after{content:"";position:absolute;pointer-events:none;border:1px solid #c9b9aa;border-radius:50%;opacity:.55}
+.art:before{width:270px;height:270px}
+.art:after{width:330px;height:330px;border-style:dashed;opacity:.3}
+.strip{position:relative;z-index:1;will-change:transform}
+.hero .eyebrow{display:inline-block}
+.btn{transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,background-color .28s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 9px 22px #28282420}
+.text-link{transition:color .25s,letter-spacing .25s}
+.text-link:hover{color:var(--rose);letter-spacing:.04em}
+.template{position:relative;transform-style:preserve-3d;transition:background-color .35s,box-shadow .35s}
+.template:hover{background:#e5dfd5;box-shadow:0 16px 35px #28282412}
+.preview{overflow:hidden;transition:background-color .35s}
+.mini{will-change:transform;transition:box-shadow .35s}
+.template:hover .mini{box-shadow:0 12px 25px #2223}
+.step{transition:background-color .3s,padding .3s}
+.step:hover{background:#eeece6;padding-left:18px}
+.heading h2{will-change:clip-path}
+@media(prefers-reduced-motion:reduce){.btn,.text-link,.template,.preview,.mini,.step{transition:none!important}.scroll-progress{display:none}}
 </style>
 </head>
-<body>
+<body>\n<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
 <header class="site-header"><div class="brand"><a class="brand-main" href="#home"><img class="brand-mark" src="./oby-logo.svg" alt="OBY logo"><span class="brand-name">OBY <b>PHOTOBOOTH</b></span></a><span class="brand-by">by <a href="https://smile2628.github.io/oby-network/" target="_blank" rel="noopener noreferrer">OBY NETWORK</a></span></div><nav class="nav"><a href="#how">How it works</a><a href="#templates">Templates</a><a class="btn" href="#studio">Open booth ↗</a></nav></header>
 <main id="home">
@@ -97,38 +119,115 @@ canvas.addEventListener('pointermove',e=>{if(dragSticker<0)return;e.preventDefau
 const stopStickerDrag=()=>{dragSticker=-1};canvas.addEventListener('pointerup',stopStickerDrag);canvas.addEventListener('pointercancel',()=>{dragSticker=-1});$('download').onclick=()=>{let a=document.createElement('a');a.download='oby-photobooth.png';a.href=$('result').toDataURL('image/png');a.click()};window.addEventListener('pagehide',stopTracks);$('liveFrame').classList.add('hidden');renderGallery();
 })();
 </script>
+
 <script type="module">
 import Lenis from 'https://cdn.jsdelivr.net/npm/lenis@1.3.11/+esm';
 import { gsap } from 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/+esm';
 import { animate, inView } from 'https://cdn.jsdelivr.net/npm/motion@12.23.24/+esm';
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 if (!reduceMotion) {
-  // Smooth scrolling with Lenis, synchronized to GSAP.
-  const lenis = new Lenis({ duration: 1.15, smoothWheel: true, wheelMultiplier: 0.9 });
+  const lenis = new Lenis({ duration: 1.12, smoothWheel: true, wheelMultiplier: 0.88 });
   gsap.ticker.add((time) => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
 
-  // Subtle entrance for the main hero content.
-  gsap.from('.hero > div:first-child > *', {
-    opacity: 0,
-    y: 24,
-    duration: 0.85,
-    stagger: 0.1,
-    ease: 'power3.out',
-    delay: 0.12
+  const progress = document.querySelector('#scrollProgress');
+  lenis.on('scroll', ({ scroll, limit }) => {
+    gsap.set(progress, { scaleX: limit ? scroll / limit : 0 });
   });
 
-  // Motion reveals content as each section enters the viewport.
-  document.querySelectorAll('.heading, .step, .template').forEach((element) => {
-    element.style.opacity = '0';
+  // Hero: layered entrance, then a slow floating photo-strip animation.
+  const hero = gsap.timeline({ defaults: { ease: 'power3.out' } });
+  hero.from('.hero > div:first-child > .eyebrow', { opacity: 0, y: 14, duration: .65 })
+    .from('.hero h1', { opacity: 0, y: 34, clipPath: 'inset(0 0 100% 0)', duration: 1.05 }, '-=.35')
+    .from('.hero p.desc', { opacity: 0, y: 18, duration: .7 }, '-=.55')
+    .from('.hero .actions > *', { opacity: 0, y: 15, stagger: .12, duration: .6 }, '-=.42')
+    .from('.hero > div:first-child > .eyebrow:last-child', { opacity: 0, letterSpacing: '.32em', duration: .7 }, '-=.25')
+    .from('.art:before,.art:after', { opacity: 0, scale: .65, stagger: .12, duration: 1.1 }, '-=1')
+    .from('.strip', { opacity: 0, y: 65, rotation: -12, scale: .78, duration: 1.15, ease: 'back.out(1.35)' }, '-=.9');
+
+  gsap.to('.strip', { y: -12, rotation: 1, duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 1.2 });
+  gsap.to('.art:before', { rotation: 360, duration: 42, ease: 'none', repeat: -1 });
+  gsap.to('.art:after', { rotation: -360, duration: 58, ease: 'none', repeat: -1 });
+
+  // Gentle pointer parallax on desktop only.
+  if (matchMedia('(pointer:fine)').matches) {
+    const art = document.querySelector('.art');
+    const moveX = gsap.quickTo('.strip', 'x', { duration: .65, ease: 'power3.out' });
+    const moveY = gsap.quickTo('.strip', 'y', { duration: .65, ease: 'power3.out' });
+    art.addEventListener('pointermove', (event) => {
+      const r = art.getBoundingClientRect();
+      moveX((event.clientX - r.left - r.width / 2) * .045);
+      moveY(-12 + (event.clientY - r.top - r.height / 2) * .035);
+    });
+    art.addEventListener('pointerleave', () => { moveX(0); moveY(-12); });
+  }
+
+  // Section titles reveal with a soft mask instead of a simple upward slide.
+  document.querySelectorAll('.heading').forEach((element) => {
+    const title = element.querySelector('h2');
+    const eyebrow = element.querySelector('.eyebrow');
+    const desc = element.querySelector('p');
+    if (title) title.style.opacity = '0';
+    if (eyebrow) eyebrow.style.opacity = '0';
+    if (desc) desc.style.opacity = '0';
     inView(element, () => {
-      animate(element,
-        { opacity: [0, 1], y: [22, 0] },
-        { duration: 0.65, easing: [0.22, 1, 0.36, 1] }
-      );
-    }, { amount: 0.15 });
+      const tl = gsap.timeline();
+      if (eyebrow) tl.fromTo(eyebrow, { opacity: 0, letterSpacing: '.3em' }, { opacity: 1, letterSpacing: '.17em', duration: .65, ease: 'power2.out' });
+      if (title) tl.fromTo(title, { opacity: 0, y: 18, clipPath: 'inset(0 0 100% 0)' }, { opacity: 1, y: 0, clipPath: 'inset(0 0 0% 0)', duration: .9, ease: 'power4.out' }, '-=.32');
+      if (desc) tl.fromTo(desc, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .6 }, '-=.45');
+    }, { amount: .25 });
+  });
+
+  // Steps arrive in a staggered, slightly rotating sequence.
+  document.querySelectorAll('.steps').forEach((group) => {
+    const items = [...group.querySelectorAll('.step')];
+    items.forEach(el => { el.style.opacity = '0'; });
+    inView(group, () => animate(items,
+      { opacity: [0, 1], y: [28, 0], rotateX: [9, 0], scale: [.96, 1] },
+      { duration: .8, delay: (i) => i * .13, easing: [ .2, .8, .2, 1] }
+    ), { amount: .18 });
+  });
+
+  // Template previews have their own stagger and tactile hover response.
+  document.querySelectorAll('.templates').forEach((group) => {
+    const cards = [...group.querySelectorAll('.template')];
+    cards.forEach(el => { el.style.opacity = '0'; });
+    inView(group, () => animate(cards,
+      { opacity: [0, 1], y: [24, 0], scale: [.92, 1], rotateY: [7, 0] },
+      { duration: .72, delay: (i) => (i % 4) * .09 + Math.floor(i / 4) * .035, easing: [.22, 1, .36, 1] }
+    ), { amount: .08 });
+    cards.forEach((card) => {
+      const mini = card.querySelector('.mini');
+      card.addEventListener('pointerenter', () => {
+        gsap.to(card, { y: -5, duration: .3, ease: 'power2.out' });
+        if (mini) gsap.to(mini, { rotation: 0, scale: 1.08, duration: .38, ease: 'back.out(1.7)' });
+      });
+      card.addEventListener('pointerleave', () => {
+        gsap.to(card, { y: 0, duration: .4, ease: 'power2.out' });
+        if (mini) gsap.to(mini, { rotation: 0, scale: 1, duration: .35, ease: 'power2.out' });
+      });
+    });
+  });
+
+  // The studio panels enter from opposite sides; camera controls respond on tap.
+  const studioGrid = document.querySelector('.studio-grid');
+  if (studioGrid) {
+    const panels = [...studioGrid.children];
+    panels.forEach(el => { el.style.opacity = '0'; });
+    inView(studioGrid, () => animate(panels,
+      { opacity: [0, 1], x: [index => index ? 35 : -35, 0], scale: [.98, 1] },
+      { duration: .85, delay: i => i * .14, easing: [.22, 1, .36, 1] }
+    ), { amount: .12 });
+  }
+  const shutter = document.querySelector('#capture');
+  if (shutter) shutter.addEventListener('click', () => {
+    gsap.fromTo(shutter, { scale: .88 }, { scale: 1, duration: .5, ease: 'elastic.out(1, .45)' });
+  });
+  document.querySelectorAll('.btn').forEach((button) => {
+    button.addEventListener('pointerdown', () => gsap.to(button, { scale: .97, duration: .12 }));
+    button.addEventListener('pointerup', () => gsap.to(button, { scale: 1, duration: .35, ease: 'back.out(2)' }));
+    button.addEventListener('pointerleave', () => gsap.to(button, { scale: 1, duration: .25 }));
   });
 }
 </script>
