@@ -93,6 +93,64 @@ function readableText(hex){const v=(hex||'#f7f4ed').replace('#','');const rgb=[0
 function paintCaption(text,x,y,w,h,color='#333',size=22,align='center'){const ctx=$('result').getContext('2d');text=(text||'').trim();if(!text)return;const words=text.split(/\\s+/);let font=size,lines=[];function measure(){ctx.font=(align==='left'?'italic ':'600 ')+font+'px '+(align==='left'?'Georgia':'Arial');lines=[];let line='';words.forEach(word=>{const test=line?line+' '+word:word;if(ctx.measureText(test).width>w){if(line)lines.push(line);line=word}else line=test});if(line)lines.push(line)}measure();while(lines.length>2&&font>12){font--;measure()}if(lines.length>2){while(lines.length>2){lines[1]+=' '+lines.splice(2,1)[0]}}ctx.save();ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='middle';ctx.font=(align==='left'?'italic ':'600 ')+font+'px '+(align==='left'?'Georgia':'Arial');const lineH=font*1.25,total=lineH*lines.length,start=y+(h-total)/2+lineH/2;lines.forEach((line,i)=>ctx.fillText(line,align==='left'?x:x+w/2,start+i*lineH,w));ctx.restore()}
 if(typeof CanvasRenderingContext2D!=='undefined'&&!CanvasRenderingContext2D.prototype.roundRect){CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r=0){r=Math.min(r,w/2,h/2);this.beginPath();this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();return this}}
 function draw(){let c=$('result'),ctx=c.getContext('2d'),bg=$('background').value,caption=$('caption').value.trim(),n=photos.length,ink=readableText(bg);if(!n){c.width=900;c.height=1200;ctx.fillStyle=bg;ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle=ink;ctx.textAlign='center';ctx.font='28px Georgia';ctx.fillText('Your photos will appear here',450,600);drawStickers(ctx,c);return}
+// Stable renderer for the nine newer templates. It deliberately uses direct image crops
+// so a decorative clipping path cannot prevent photos from appearing.
+if(['oval','arch','circles','heart','ticket','story','mini','mosaic','tilt'].includes(layout)){
+  const gap=26,pad=42,cols=layout==='mini'?3:2;
+  const cardW=layout==='mini'?260:390,cardH=layout==='oval'?430:layout==='circles'?350:layout==='heart'?360:layout==='ticket'?500:layout==='tilt'?440:layout==='arch'?470:layout==='mosaic'?360:420;
+  const rows=layout==='story'?1:Math.ceil(n/cols);
+  c.width=900;c.height=layout==='story'?1500:pad*2+rows*(cardH+gap)-gap;
+  ctx.fillStyle=bg;ctx.fillRect(0,0,c.width,c.height);
+  const drawPhoto=(im,x,y,w,h,index,kind)=>{
+    ctx.save();
+    ctx.fillStyle=kind==='mini'?'#fff':'rgba(255,255,255,.96)';
+    ctx.shadowColor='rgba(40,30,20,.14)';ctx.shadowBlur=kind==='tilt'?16:10;ctx.shadowOffsetY=5;
+    ctx.fillRect(x-10,y-10,w+20,h+20);ctx.restore();
+    crop(im,x,y,w,h);
+    ctx.save();ctx.strokeStyle=kind==='oval'?'#fff':kind==='heart'?'#c98791':'rgba(70,60,50,.28)';
+    ctx.lineWidth=kind==='circles'?10:kind==='oval'?7:2;
+    if(kind==='oval'||kind==='circles'){ctx.beginPath();ctx.ellipse(x+w/2,y+h/2,w/2+3,h/2+3,0,0,Math.PI*2);ctx.stroke()}
+    else if(kind==='heart'){ctx.font='34px Georgia';ctx.fillStyle='#c98791';ctx.textAlign='center';ctx.fillText('♡',x+w/2,y+h+30)}
+    else ctx.strokeRect(x,y,w,h);
+    ctx.restore();
+    if(caption)paintCaption(caption,x,y+h+8,w,kind==='mini'?30:42,ink,kind==='mini'?15:18);
+  };
+  if(layout==='story'){
+    ctx.fillStyle=ink;ctx.font='16px Arial';ctx.textAlign='left';ctx.fillText('A LITTLE PHOTO STORY  /  01',60,72);
+    drawPhoto(images[0],60,110,780,1000,0,'story');
+    const extra=Math.min(3,n-1),w=(780-extra*18)/Math.max(1,extra);
+    for(let i=0;i<extra;i++)drawPhoto(images[i+1],60+i*(w+18),1160,w,170,i+1,'mini');
+    paintCaption(caption||'lasting memories',60,1380,780,70,ink,28);
+  }else{
+    for(let i=0;i<n;i++){
+      const col=i%cols,row=Math.floor(i/cols);
+      const x=layout==='mini'?35+col*280:55+col*430;
+      const y=pad+row*(cardH+gap);
+      let w=layout==='mini'?220:390,h=cardH;
+      if(layout==='oval'){w=330;h=360}
+      if(layout==='circles'){w=310;h=310}
+      if(layout==='heart'){w=350;h=300}
+      if(layout==='ticket'){w=350;h=390}
+      if(layout==='tilt'){w=350;h=390}
+      if(layout==='arch'){w=350;h=400}
+      if(layout==='mosaic'){w=390;h=(i%3===0?350:285)}
+      if(layout==='mini'){h=360}
+      if(layout==='oval'||layout==='circles')drawPhoto(images[i],x+(390-w)/2,y+(cardH-h)/2,w,h,i,layout);
+      else if(layout==='tilt'){
+        ctx.save();ctx.translate(x+w/2,y+h/2);ctx.rotate(i%2?.045:-.045);
+        ctx.fillStyle='#fff';ctx.fillRect(-w/2-12,-h/2-12,w+24,h+24);
+        crop(images[i],-w/2,-h/2,w,h);ctx.restore();
+        if(caption)paintCaption(caption,x,y+h+8,w,38,ink,18);
+      }else if(layout==='ticket'){
+        drawPhoto(images[i],x,y,w,h,i,'ticket');
+        ctx.fillStyle=ink;ctx.textAlign='center';ctx.font='bold 15px monospace';ctx.fillText('ADMIT ONE  /  PHOTO',x+w/2,y+h+30);
+      }else drawPhoto(images[i],x,y,w,h,i,layout);
+      if(layout==='arch'){ctx.fillStyle=ink;ctx.font='13px Arial';ctx.textAlign='center';ctx.fillText('ARCHIVE  /  '+String(i+1).padStart(2,'0'),x+w/2,y+h+27)}
+      if(layout==='mini'){ctx.fillStyle=ink;ctx.font='12px monospace';ctx.textAlign='center';ctx.fillText('MINI PRINT  /  '+String(i+1).padStart(2,'0'),x+w/2,y+h+26)}
+    }
+  }
+  drawStickers(ctx,c);return;
+}
 if(layout==='strip'){let h=500,g=18,p=45,head=0,foot=caption?100:0;c.width=900;c.height=p*2+n*h+(n-1)*g+head+foot;ctx.fillStyle=bg;ctx.fillRect(0,0,c.width,c.height);photos.forEach((_,i)=>crop(images[i],45,head+p+i*(h+g),810,h));paintCaption(caption,60,c.height-foot+8,780,foot-16,ink,24)}
 if(layout==='polaroid'){let cols=Math.min(2,n),rows=Math.ceil(n/cols),w=390,h=470,g=25,p=35;c.width=p*2+cols*w+(cols-1)*g;c.height=p*2+rows*h+(rows-1)*g;ctx.fillStyle=bg;ctx.fillRect(0,0,c.width,c.height);photos.forEach((_,i)=>{let x=p+(i%cols)*(w+g),y=p+Math.floor(i/cols)*(h+g);ctx.fillStyle='#fff';ctx.fillRect(x,y,w,h);crop(images[i],x+17,y+17,w-34,350);paintCaption(caption,x+22,y+374,w-44,72,'#514d46',22)})}
 if(layout==='vintage'){let h=500,g=24,p=45,cap=82;c.width=900;c.height=p*2+n*(h+cap)+(n-1)*g;ctx.fillStyle=bg;ctx.fillRect(0,0,c.width,c.height);photos.forEach((_,i)=>{let y=p+i*(h+cap+g);ctx.fillStyle='#d9cbb8';ctx.fillRect(30,y-15,840,h+cap);crop(images[i],45,y,810,h);paintCaption(caption,60,y+h+4,780,cap-8,'#51483e',20)})}
