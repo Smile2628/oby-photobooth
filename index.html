@@ -231,18 +231,47 @@ const stopStickerDrag=()=>{dragSticker=-1};canvas.addEventListener('pointerup',s
 </script>
 
 <script type="module">
-import Lenis from 'https://cdn.jsdelivr.net/npm/lenis@1.3.11/+esm';
 import { gsap } from 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/+esm';
-import { animate, inView, stagger } from 'https://cdn.jsdelivr.net/npm/motion@12.23.24/+esm';
+
+// Load optional motion libraries independently so one CDN hiccup cannot cancel the hero animation.
+const [lenisResult, motionResult] = await Promise.allSettled([
+  import('https://cdn.jsdelivr.net/npm/lenis@1.3.11/+esm'),
+  import('https://cdn.jsdelivr.net/npm/motion@12.23.24/+esm')
+]);
+const Lenis = lenisResult.status === 'fulfilled' ? lenisResult.value.default : null;
+const motion = motionResult.status === 'fulfilled' ? motionResult.value : null;
+const stagger = motion?.stagger ?? ((amount) => amount);
+const inView = motion?.inView ?? ((element, callback) => {
+  const observer = new IntersectionObserver((entries) => {
+    if (entries.some(entry => entry.isIntersecting)) {
+      observer.disconnect();
+      callback();
+    }
+  }, { threshold: 0.08 });
+  observer.observe(element);
+});
+const animate = motion?.animate ?? ((elements, properties, options = {}) => {
+  const from = {}, to = {};
+  Object.entries(properties).forEach(([key, values]) => {
+    if (Array.isArray(values)) { from[key] = values[0]; to[key] = values[1]; }
+    else to[key] = values;
+  });
+  gsap.fromTo(elements, from, {
+    ...to,
+    duration: options.duration ?? .8,
+    stagger: typeof options.delay === 'number' ? options.delay : 0,
+    ease: 'power3.out'
+  });
+});
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (!reduceMotion) {
-  const lenis = new Lenis({ duration: 1.12, smoothWheel: true, wheelMultiplier: 0.88 });
-  gsap.ticker.add((time) => lenis.raf(time * 1000));
+  const lenis = Lenis ? new Lenis({ duration: 1.12, smoothWheel: true, wheelMultiplier: 0.88 }) : null;
+  if (lenis) gsap.ticker.add((time) => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
 
   const progress = document.querySelector('#scrollProgress');
-  lenis.on('scroll', ({ scroll, limit }) => {
+  if (lenis && progress) lenis.on('scroll', ({ scroll, limit }) => {
     gsap.set(progress, { scaleX: limit ? scroll / limit : 0 });
   });
 
