@@ -39,6 +39,28 @@
 .art:after{width:330px;height:330px;border-style:dashed;opacity:.3}
 .strip{position:relative;z-index:1;will-change:transform}
 .hero .eyebrow{display:inline-block}
+
+/* Desktop first-visit fallback while the GSAP module is still loading. */
+@media(min-width:761px) and (prefers-reduced-motion:no-preference){
+  .hero > div:first-child > .eyebrow{animation:heroFadeUp .65s .05s both}
+  .hero h1{animation:heroFadeUp 1.05s .2s both}
+  .hero p.desc{animation:heroFadeUp .7s .55s both}
+  .hero .actions > *{animation:heroFadeUp .6s .75s both}
+  .art:before,.art:after{animation:heroArtIn 1.1s .65s both,ringSpin 42s linear 1.75s infinite}
+  .art:after{animation:heroArtIn 1.1s .77s both,ringSpin 58s linear 1.87s infinite reverse}
+  .strip{animation:heroStripIn 1.15s .85s both,heroStripFloat 3.2s 2s ease-in-out infinite alternate}
+  .gsap-ready .hero > div:first-child > .eyebrow,
+  .gsap-ready .hero h1,
+  .gsap-ready .hero p.desc,
+  .gsap-ready .hero .actions > *,
+  .gsap-ready .art:before,
+  .gsap-ready .art:after,
+  .gsap-ready .strip{animation:none}
+}
+@keyframes heroFadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes heroArtIn{from{opacity:0;scale:.65}to{opacity:.55;scale:1}}
+@keyframes heroStripIn{from{opacity:0;transform:translateY(65px) rotate(-12deg) scale(.78)}to{opacity:1;transform:translateY(0) rotate(4deg) scale(1)}}
+@keyframes heroStripFloat{from{translate:0 0;rotate:4deg}to{translate:0 -12px;rotate:1deg}}
 .btn{transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,background-color .28s}
 .btn:hover{transform:translateY(-3px);box-shadow:0 9px 22px #28282420}
 .text-link{transition:color .25s,letter-spacing .25s}
@@ -232,6 +254,7 @@ const stopStickerDrag=()=>{dragSticker=-1};canvas.addEventListener('pointerup',s
 
 <script type="module">
 import { gsap } from 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/+esm';
+document.documentElement.classList.add('gsap-ready');
 
 // Load optional motion libraries independently so one CDN hiccup cannot cancel the hero animation.
 const optionalMotionLibraries = await Promise.race([
