@@ -32,6 +32,14 @@
 
 
 /* Rich, lightweight motion design */
+/* Smoother scrolling: keep effects subtle and avoid expensive paint work. */
+html{scroll-behavior:auto}
+.art:before,.art:after{animation:none!important}
+.strip{will-change:transform}
+.template,.step,.preview,.mini,.btn,.text-link{transition-duration:.22s}
+@media(max-width:760px){.strip{will-change:auto}.art:before,.art:after{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.strip{will-change:auto}}
+
 .scroll-progress{position:fixed;z-index:10000;top:0;left:0;width:100%;height:3px;pointer-events:none;background:var(--rose);transform:scaleX(0);transform-origin:left center}
 .art{overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#f8f5ef 0,#ece9e1 68%)}
 .art:before,.art:after{content:"";position:absolute;pointer-events:none;border:1px solid #c9b9aa;border-radius:50%;opacity:.55}
@@ -219,107 +227,83 @@ import { animate, inView, stagger } from 'https://cdn.jsdelivr.net/npm/motion@12
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (!reduceMotion) {
-  const lenis = new Lenis({ duration: 1.12, smoothWheel: true, wheelMultiplier: 0.88 });
-  gsap.ticker.add((time) => lenis.raf(time * 1000));
-  gsap.ticker.lagSmoothing(0);
-
-  const progress = document.querySelector('#scrollProgress');
+  // One scroll clock for Lenis + GSAP; keep the browser's normal frame recovery.
+  const lenis = new Lenis({ lerp: 0.085, smoothWheel: true, wheelMultiplier: 0.82 });
   lenis.on('scroll', ({ scroll, limit }) => {
-    gsap.set(progress, { scaleX: limit ? scroll / limit : 0 });
+    const progress = document.querySelector('#scrollProgress');
+    if (progress) gsap.set(progress, { scaleX: limit ? scroll / limit : 0 });
   });
+  gsap.ticker.add((time) => lenis.raf(time * 1000));
+  // Do not disable GSAP lag smoothing: it helps recover smoothly on slower devices.
 
-  // Hero: layered entrance, then a slow floating photo-strip animation.
-  const hero = gsap.timeline({ defaults: { ease: 'power3.out' } });
-  hero.from('.hero > div:first-child > .eyebrow', { opacity: 0, y: 14, duration: .65 })
-    .from('.hero h1', { opacity: 0, y: 34, clipPath: 'inset(0 0 100% 0)', duration: 1.05 }, '-=.35')
-    .from('.hero p.desc', { opacity: 0, y: 18, duration: .7 }, '-=.55')
-    .from('.hero .actions > *', { opacity: 0, y: 15, stagger: .12, duration: .6 }, '-=.42')
-    .from('.hero > div:first-child > .eyebrow:last-child', { opacity: 0, letterSpacing: '.32em', duration: .7 }, '-=.25')
-    .from('.art:before,.art:after', { opacity: 0, scale: .65, stagger: .12, duration: 1.1 }, '-=1')
-    .from('.strip', { opacity: 0, y: 65, rotation: -12, scale: .78, duration: 1.15, ease: 'back.out(1.35)' }, '-=.9');
+  const hero = document.querySelector('.hero');
+  if (hero) {
+    const tl = gsap.timeline({ defaults: { ease: 'power2.out' } });
+    tl.from('.hero > div:first-child > .eyebrow', { opacity: 0, y: 10, duration: .55 })
+      .from('.hero h1', { opacity: 0, y: 20, duration: .72 }, '-=.28')
+      .from('.hero p.desc', { opacity: 0, y: 12, duration: .55 }, '-=.38')
+      .from('.hero .actions > *', { opacity: 0, y: 10, stagger: .1, duration: .45 }, '-=.3')
+      .from('.strip', { opacity: 0, y: 28, rotation: 2, duration: .8 }, '-=.55');
+    gsap.to('.strip', { y: -7, duration: 4.5, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: .8 });
 
-  gsap.to('.strip', { y: -12, rotation: 1, duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 1.2 });
-
-  // Gentle pointer parallax on desktop only.
-  if (matchMedia('(pointer:fine)').matches) {
-    const art = document.querySelector('.art');
-    const moveX = gsap.quickTo('.strip', 'x', { duration: .65, ease: 'power3.out' });
-    const moveY = gsap.quickTo('.strip', 'y', { duration: .65, ease: 'power3.out' });
-    art.addEventListener('pointermove', (event) => {
-      const r = art.getBoundingClientRect();
-      moveX((event.clientX - r.left - r.width / 2) * .045);
-      moveY(-12 + (event.clientY - r.top - r.height / 2) * .035);
-    });
-    art.addEventListener('pointerleave', () => { moveX(0); moveY(-12); });
+    if (window.matchMedia('(pointer:fine) and (min-width: 761px)').matches) {
+      const art = document.querySelector('.art');
+      const moveX = gsap.quickTo('.strip', 'x', { duration: .8, ease: 'power2.out' });
+      const moveY = gsap.quickTo('.strip', 'y', { duration: .8, ease: 'power2.out' });
+      art?.addEventListener('pointermove', (event) => {
+        const r = art.getBoundingClientRect();
+        moveX((event.clientX - r.left - r.width / 2) * .025);
+        moveY(-7 + (event.clientY - r.top - r.height / 2) * .02);
+      }, { passive: true });
+      art?.addEventListener('pointerleave', () => { moveX(0); moveY(-7); }, { passive: true });
+    }
   }
 
-  // Section titles reveal with a soft mask instead of a simple upward slide.
-  document.querySelectorAll('.heading').forEach((element) => {
-    const title = element.querySelector('h2');
-    const eyebrow = element.querySelector('.eyebrow');
-    const desc = element.querySelector('p');
-    if (title) title.style.opacity = '0';
-    if (eyebrow) eyebrow.style.opacity = '0';
-    if (desc) desc.style.opacity = '0';
-    inView(element, () => {
-      const tl = gsap.timeline();
-      if (eyebrow) tl.fromTo(eyebrow, { opacity: 0, letterSpacing: '.3em' }, { opacity: 1, letterSpacing: '.17em', duration: .65, ease: 'power2.out' });
-      if (title) tl.fromTo(title, { opacity: 0, y: 18, clipPath: 'inset(0 0 100% 0)' }, { opacity: 1, y: 0, clipPath: 'inset(0 0 0% 0)', duration: .9, ease: 'power4.out' }, '-=.32');
-      if (desc) tl.fromTo(desc, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .6 }, '-=.45');
-    }, { amount: .25 });
+  // Reveal only opacity and transform (GPU-friendly); animate once when entering view.
+  document.querySelectorAll('.heading, .steps, .studio-grid').forEach((section) => {
+    const heading = section.matches('.heading') ? section : section.querySelector('.heading');
+    if (heading) {
+      const parts = [...heading.querySelectorAll('.eyebrow, h2, p')];
+      parts.forEach((el) => { el.style.opacity = '0'; });
+      inView(heading, () => {
+        gsap.to(parts, { opacity: 1, y: 0, duration: .62, stagger: .09, ease: 'power2.out', clearProps: 'transform' });
+        parts.forEach((el) => gsap.set(el, { y: 0 }));
+      }, { amount: .2 });
+    }
+    if (section.matches('.steps, .studio-grid')) {
+      const items = [...section.children];
+      items.forEach((el) => { el.style.opacity = '0'; });
+      inView(section, () => gsap.fromTo(items,
+        { opacity: 0, y: 16 },
+        { opacity: 1, y: 0, duration: .65, stagger: .12, ease: 'power2.out', clearProps: 'transform' }
+      ), { amount: .12 });
+    }
   });
 
-  // Steps arrive in a staggered, slightly rotating sequence.
-  document.querySelectorAll('.steps').forEach((group) => {
-    const items = [...group.querySelectorAll('.step')];
-    items.forEach(el => { el.style.opacity = '0'; });
-    inView(group, () => animate(items,
-      { opacity: [0, 1], y: [28, 0], rotateX: [9, 0], scale: [.96, 1] },
-      { duration: .8, delay: stagger(.13), easing: [ .2, .8, .2, 1] }
-    ), { amount: .18 });
-  });
-
-  // Template previews have their own stagger and tactile hover response.
+  // Motion handles the template reveal; small stagger avoids a burst of work.
   document.querySelectorAll('.templates').forEach((group) => {
     const cards = [...group.querySelectorAll('.template')];
-    cards.forEach(el => { el.style.opacity = '0'; });
+    cards.forEach((card) => { card.style.opacity = '0'; });
     inView(group, () => animate(cards,
-      { opacity: [0, 1], y: [24, 0], scale: [.92, 1], rotateY: [7, 0] },
-      { duration: .72, delay: stagger(.065), easing: [.22, 1, .36, 1] }
-    ), { amount: .08 });
-    cards.forEach((card) => {
-      const mini = card.querySelector('.mini');
-      card.addEventListener('pointerenter', () => {
-        gsap.to(card, { y: -5, duration: .3, ease: 'power2.out' });
-        if (mini) gsap.to(mini, { rotation: 0, scale: 1.08, duration: .38, ease: 'back.out(1.7)' });
-      });
-      card.addEventListener('pointerleave', () => {
-        gsap.to(card, { y: 0, duration: .4, ease: 'power2.out' });
-        if (mini) gsap.to(mini, { rotation: 0, scale: 1, duration: .35, ease: 'power2.out' });
-      });
-    });
+      { opacity: [0, 1], y: [14, 0] },
+      { duration: .58, delay: stagger(.035), easing: [ .2, .7, .2, 1] }
+    ), { amount: .04 });
   });
 
-  // The studio panels enter from opposite sides; camera controls respond on tap.
-  const studioGrid = document.querySelector('.studio-grid');
-  if (studioGrid) {
-    const panels = [...studioGrid.children];
-    panels.forEach(el => { el.style.opacity = '0'; });
-    inView(studioGrid, () => {
-      gsap.fromTo(panels,
-        { opacity: 0, x: (index) => index ? 35 : -35, scale: .98 },
-        { opacity: 1, x: 0, scale: 1, duration: .85, stagger: .14, ease: 'power3.out' }
-      );
-    }, { amount: .12 });
+  // Hover effects only on precise-pointer devices; avoid unnecessary mobile work.
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('.template').forEach((card) => {
+      card.addEventListener('pointerenter', () => gsap.to(card, { y: -3, duration: .25, ease: 'power2.out' }));
+      card.addEventListener('pointerleave', () => gsap.to(card, { y: 0, duration: .3, ease: 'power2.out' }));
+    });
   }
+
   const shutter = document.querySelector('#capture');
-  if (shutter) shutter.addEventListener('click', () => {
-    gsap.fromTo(shutter, { scale: .88 }, { scale: 1, duration: .5, ease: 'elastic.out(1, .45)' });
-  });
+  shutter?.addEventListener('click', () => gsap.fromTo(shutter, { scale: .96 }, { scale: 1, duration: .32, ease: 'power2.out' }));
   document.querySelectorAll('.btn').forEach((button) => {
-    button.addEventListener('pointerdown', () => gsap.to(button, { scale: .97, duration: .12 }));
-    button.addEventListener('pointerup', () => gsap.to(button, { scale: 1, duration: .35, ease: 'back.out(2)' }));
-    button.addEventListener('pointerleave', () => gsap.to(button, { scale: 1, duration: .25 }));
+    button.addEventListener('pointerdown', () => gsap.to(button, { scale: .985, duration: .1 }));
+    button.addEventListener('pointerup', () => gsap.to(button, { scale: 1, duration: .2, ease: 'power2.out' }));
+    button.addEventListener('pointerleave', () => gsap.to(button, { scale: 1, duration: .2 }));
   });
 }
 </script>
