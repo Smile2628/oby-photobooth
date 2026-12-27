@@ -54,9 +54,13 @@
 @media(prefers-reduced-motion:reduce){.btn,.text-link,.template,.preview,.mini,.step{transition:none!important}.scroll-progress{display:none}}
 .art:before{animation:ringSpin 42s linear infinite}.art:after{animation:ringSpin 58s linear infinite reverse}@keyframes ringSpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.art:before,.art:after{animation:none}}
+
+/* Prevent serif italic descenders from being clipped in section titles */
+.heading h2{line-height:1.2;padding:.08em .05em .18em;overflow:visible}
 </style>
 </head>
-<body>\n<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<body>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
 <header class="site-header"><div class="brand"><a class="brand-main" href="#home"><img class="brand-mark" src="./oby-logo.svg" alt="OBY logo"><span class="brand-name">OBY <b>PHOTOBOOTH</b></span></a><span class="brand-by">by <a href="https://smile2628.github.io/oby-network/" target="_blank" rel="noopener noreferrer">OBY NETWORK</a></span></div><nav class="nav"><a href="#how">How it works</a><a href="#templates">Templates</a><a class="btn" href="#studio">Open booth ↗</a></nav></header>
 <main id="home">
