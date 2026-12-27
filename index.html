@@ -102,16 +102,33 @@ if(['oval','arch','circles','heart','ticket','story','mini','mosaic','tilt'].inc
   c.width=900;c.height=layout==='story'?1500:pad*2+rows*(cardH+gap)-gap;
   ctx.fillStyle=bg;ctx.fillRect(0,0,c.width,c.height);
   const drawPhoto=(im,x,y,w,h,index,kind)=>{
+    const shaped=['oval','circles','heart'].includes(kind);
+    const makeShape=()=>{
+      ctx.beginPath();
+      if(kind==='oval'||kind==='circles'){
+        ctx.ellipse(x+w/2,y+h/2,w/2,h/2,0,0,Math.PI*2);
+      }else if(kind==='heart'){
+        ctx.moveTo(x+w*.5,y+h*.92);
+        ctx.bezierCurveTo(x+w*.38,y+h*.80,x+w*.02,y+h*.52,x+w*.06,y+h*.29);
+        ctx.bezierCurveTo(x+w*.10,y+h*.04,x+w*.39,y+h*.02,x+w*.5,y+h*.24);
+        ctx.bezierCurveTo(x+w*.61,y+h*.02,x+w*.90,y+h*.04,x+w*.94,y+h*.29);
+        ctx.bezierCurveTo(x+w*.98,y+h*.52,x+w*.62,y+h*.80,x+w*.5,y+h*.92);
+        ctx.closePath();
+      }else ctx.rect(x,y,w,h);
+    };
     ctx.save();
     ctx.fillStyle=kind==='mini'?'#fff':'rgba(255,255,255,.96)';
-    ctx.shadowColor='rgba(40,30,20,.14)';ctx.shadowBlur=kind==='tilt'?16:10;ctx.shadowOffsetY=5;
-    ctx.fillRect(x-10,y-10,w+20,h+20);ctx.restore();
+    ctx.shadowColor='rgba(40,30,20,.16)';ctx.shadowBlur=12;ctx.shadowOffsetY=5;
+    if(shaped){makeShape();ctx.fill()}else ctx.fillRect(x-10,y-10,w+20,h+20);
+    ctx.restore();
+    ctx.save();
+    if(shaped){makeShape();ctx.clip()}
     crop(im,x,y,w,h);
-    ctx.save();ctx.strokeStyle=kind==='oval'?'#fff':kind==='heart'?'#c98791':'rgba(70,60,50,.28)';
-    ctx.lineWidth=kind==='circles'?10:kind==='oval'?7:2;
-    if(kind==='oval'||kind==='circles'){ctx.beginPath();ctx.ellipse(x+w/2,y+h/2,w/2+3,h/2+3,0,0,Math.PI*2);ctx.stroke()}
-    else if(kind==='heart'){ctx.font='34px Georgia';ctx.fillStyle='#c98791';ctx.textAlign='center';ctx.fillText('♡',x+w/2,y+h+30)}
-    else ctx.strokeRect(x,y,w,h);
+    ctx.restore();
+    ctx.save();
+    ctx.strokeStyle=kind==='oval'?'#fff':kind==='circles'?'#fff':kind==='heart'?'#c98791':'rgba(70,60,50,.28)';
+    ctx.lineWidth=kind==='circles'?10:kind==='oval'?7:kind==='heart'?5:2;
+    if(shaped){makeShape();ctx.stroke()}else ctx.strokeRect(x,y,w,h);
     ctx.restore();
     if(caption)paintCaption(caption,x,y+h+8,w,kind==='mini'?30:42,ink,kind==='mini'?15:18);
   };
