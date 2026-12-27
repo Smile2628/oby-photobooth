@@ -57,6 +57,24 @@
 
 /* Prevent serif italic descenders from being clipped in section titles */
 .heading h2{line-height:1.2;padding:.08em .05em .18em;overflow:visible}
+
+/* Mobile alignment fixes: keep hero actions on one line and template cards even. */
+@media(max-width:760px){
+  .hero .actions{flex-wrap:nowrap;gap:12px;align-items:center}
+  .hero .actions .btn{padding:0 15px;white-space:nowrap;flex:0 0 auto}
+  .hero .actions .text-link{white-space:nowrap;flex:0 0 auto;padding:0 2px}
+  .templates{align-items:stretch;grid-auto-rows:1fr}
+  .template{height:100%;min-width:0;display:flex;flex-direction:column}
+  .template .preview{flex:0 0 130px;width:100%}
+  .template h3{min-height:2.5em;line-height:1.2;margin:0 0 8px}
+  .template p{margin:0;flex:1}
+}
+@media(max-width:360px){
+  .hero .actions{gap:8px}
+  .hero .actions .btn{padding:0 11px;font-size:9px}
+  .hero .actions .text-link{font-size:9px}
+}
+
 </style>
 </head>
 <body>
