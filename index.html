@@ -143,26 +143,30 @@ function draw(){let c=$('result'),ctx=c.getContext('2d'),bg=$('background').valu
 // Stable renderer for the nine newer templates. It deliberately uses direct image crops
 // so a decorative clipping path cannot prevent photos from appearing.
 const characterStripThemes={
- cartoon:{name:'CARTOON CLUB',colors:['#ffb3c7','#ffd66b','#9edbd2'],characters:['cat','bunny','bear']},
- hero:{name:'HERO SQUAD',colors:['#ef6b70','#5b8fe8','#ffd45e'],characters:['hero','robot','hero']},
- space:{name:'SPACE BUDDIES',colors:['#b8a5ee','#80c8e8','#f5b7d0'],characters:['alien','robot','alien']},
- animal:{name:'ANIMAL FRIENDS',colors:['#f2bd79','#9bcf9d','#e99fb4'],characters:['cat','bunny','bear']},
- comic:{name:'COMIC SIDEKICKS',colors:['#f5d45f','#ee8a69','#83c7e8'],characters:['hero','bear','robot']},
- magic:{name:'MAGIC CREW',colors:['#c5a7e8','#f0a9cf','#9bcbd5'],characters:['bunny','alien','cat']}
+ cartoon:{name:'CARTOON CLUB',colors:['#ffb3c7','#ffd66b','#9edbd2'],characters:['bowcat','frog','honeybear']},
+ hero:{name:'HERO SQUAD',colors:['#ef6b70','#5b8fe8','#ffd45e'],characters:['comethero','nightowl','robot']},
+ space:{name:'SPACE BUDDIES',colors:['#b8a5ee','#80c8e8','#f5b7d0'],characters:['alien','robot','comethero']},
+ animal:{name:'ANIMAL FRIENDS',colors:['#f2bd79','#9bcf9d','#e99fb4'],characters:['frog','honeybear','mouse']},
+ comic:{name:'COMIC SIDEKICKS',colors:['#f5d45f','#ee8a69','#83c7e8'],characters:['nightowl','comethero','mouse']},
+ magic:{name:'MAGIC CREW',colors:['#c5a7e8','#f0a9cf','#9bcbd5'],characters:['bowcat','alien','frog']}
 };
 if(Object.prototype.hasOwnProperty.call(characterStripThemes,layout)){
  const theme=characterStripThemes[layout],photoH=420,gap=42,top=125,bottom=105;
- c.width=900;c.height=top+n*photoH+Math.max(0,n-1)*gap+bottom;ctx.fillStyle=bg;ctx.fillRect(0,0,c.width,c.height);
+ c.width=900;c.height=top+n*photoH+Math.max(0,n-1)*gap+bottom;ctx.fillStyle=bg;ctx.fillRect(0,0,c.width);
  const mascot=(type,cx,cy,size,color)=>{
    ctx.save();ctx.translate(cx,cy);ctx.scale(size/100,size/100);
    ctx.lineWidth=5;ctx.lineJoin='round';ctx.strokeStyle='#343044';ctx.fillStyle=color;
-   if(type==='cat'){ctx.beginPath();ctx.moveTo(-35,-22);ctx.lineTo(-43,-57);ctx.lineTo(-12,-42);ctx.quadraticCurveTo(0,-48,12,-42);ctx.lineTo(43,-57);ctx.lineTo(35,-18);ctx.quadraticCurveTo(45,35,0,39);ctx.quadraticCurveTo(-45,35,-35,-22);ctx.closePath();ctx.fill();ctx.stroke()}
+   if(type==='cat'||type==='bowcat'){ctx.beginPath();ctx.moveTo(-35,-22);ctx.lineTo(-43,-57);ctx.lineTo(-12,-42);ctx.quadraticCurveTo(0,-48,12,-42);ctx.lineTo(43,-57);ctx.lineTo(35,-18);ctx.quadraticCurveTo(45,35,0,39);ctx.quadraticCurveTo(-45,35,-35,-22);ctx.closePath();ctx.fill();ctx.stroke();if(type==='bowcat'){ctx.fillStyle='#f06b9a';ctx.beginPath();ctx.ellipse(-19,-42,13,9,-.45,0,Math.PI*2);ctx.ellipse(0,-42,13,9,.45,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle='#ffe9a8';ctx.beginPath();ctx.arc(-9,-42,5,0,Math.PI*2);ctx.fill()}}
    else if(type==='bunny'){ctx.beginPath();ctx.ellipse(-18,-47,12,31,-.2,0,Math.PI*2);ctx.ellipse(18,-47,12,31,.2,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.beginPath();ctx.arc(0,0,38,0,Math.PI*2);ctx.fill();ctx.stroke()}
-   else if(type==='bear'){ctx.beginPath();ctx.arc(-27,-29,18,0,Math.PI*2);ctx.arc(27,-29,18,0,Math.PI*2);ctx.arc(0,0,39,0,Math.PI*2);ctx.fill();ctx.stroke()}
+   else if(type==='bear'||type==='honeybear'){ctx.beginPath();ctx.arc(-27,-29,18,0,Math.PI*2);ctx.arc(27,-29,18,0,Math.PI*2);ctx.arc(0,0,39,0,Math.PI*2);ctx.fill();ctx.stroke();if(type==='honeybear'){ctx.fillStyle='#f3b83f';ctx.beginPath();ctx.ellipse(0,24,22,14,0,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle='#fff1b5';ctx.font='bold 12px Arial';ctx.textAlign='center';ctx.fillText('HONEY',0,28)}}
    else if(type==='robot'){ctx.beginPath();ctx.roundRect(-38,-38,76,76,15);ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(-22,-39);ctx.lineTo(-22,-52);ctx.moveTo(22,-39);ctx.lineTo(22,-52);ctx.stroke();ctx.fillStyle='#fff';ctx.fillRect(-24,-12,15,17);ctx.fillRect(9,-12,15,17);ctx.fillStyle='#343044';ctx.fillRect(-13,20,26,6)}
    else if(type==='alien'){ctx.beginPath();ctx.ellipse(0,0,35,45,0,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle='#343044';ctx.beginPath();ctx.ellipse(-14,-5,7,13,-.2,0,Math.PI*2);ctx.ellipse(14,-5,7,13,.2,0,Math.PI*2);ctx.fill()}
+   else if(type==='frog'){ctx.fillStyle='#70c98c';ctx.beginPath();ctx.arc(-23,-30,19,0,Math.PI*2);ctx.arc(23,-30,19,0,Math.PI*2);ctx.arc(0,4,39,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(-23,-30,10,0,Math.PI*2);ctx.arc(23,-30,10,0,Math.PI*2);ctx.fill();ctx.fillStyle='#263b35';ctx.beginPath();ctx.arc(-23,-30,4,0,Math.PI*2);ctx.arc(23,-30,4,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#263b35';ctx.beginPath();ctx.arc(0,7,18,.2,Math.PI-.2);ctx.stroke()}
+   else if(type==='mouse'){ctx.fillStyle='#b7a0a0';ctx.beginPath();ctx.arc(-28,-31,22,0,Math.PI*2);ctx.arc(28,-31,22,0,Math.PI*2);ctx.arc(0,0,38,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle='#f4c6c8';ctx.beginPath();ctx.arc(-28,-31,11,0,Math.PI*2);ctx.arc(28,-31,11,0,Math.PI*2);ctx.fill();ctx.fillStyle='#343044';ctx.beginPath();ctx.arc(-13,-4,3,0,Math.PI*2);ctx.arc(13,-4,3,0,Math.PI*2);ctx.fill();ctx.fillStyle='#e78e9d';ctx.beginPath();ctx.arc(0,8,7,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f4d36e';ctx.fillRect(-23,29,46,12)}
+   else if(type==='comethero'){ctx.fillStyle='#e85e66';ctx.beginPath();ctx.roundRect(-34,-38,68,72,20);ctx.fill();ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(-14,-4,10,7,-.2,0,Math.PI*2);ctx.ellipse(14,-4,10,7,.2,0,Math.PI*2);ctx.fill();ctx.fillStyle='#4b79bd';ctx.beginPath();ctx.moveTo(-29,25);ctx.lineTo(-47,53);ctx.lineTo(-8,39);ctx.lineTo(0,52);ctx.lineTo(9,39);ctx.lineTo(47,53);ctx.lineTo(29,25);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#ffe17a';ctx.beginPath();ctx.arc(0,20,9,0,Math.PI*2);ctx.fill();ctx.stroke()}
+   else if(type==='nightowl'){ctx.fillStyle='#38415f';ctx.beginPath();ctx.moveTo(-38,-14);ctx.lineTo(-43,-53);ctx.lineTo(-12,-39);ctx.quadraticCurveTo(0,-47,12,-39);ctx.lineTo(43,-53);ctx.lineTo(38,-14);ctx.quadraticCurveTo(50,34,0,42);ctx.quadraticCurveTo(-50,34,-38,-14);ctx.fill();ctx.stroke();ctx.fillStyle='#f6e8a6';ctx.beginPath();ctx.arc(-15,-3,11,0,Math.PI*2);ctx.arc(15,-3,11,0,Math.PI*2);ctx.fill();ctx.fillStyle='#38415f';ctx.beginPath();ctx.arc(-15,-3,4,0,Math.PI*2);ctx.arc(15,-3,4,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f6e8a6';ctx.beginPath();ctx.moveTo(0,8);ctx.lineTo(-8,19);ctx.lineTo(8,19);ctx.closePath();ctx.fill()}
    else {ctx.beginPath();ctx.moveTo(-38,-15);ctx.quadraticCurveTo(-48,-55,0,-48);ctx.quadraticCurveTo(48,-55,38,-15);ctx.lineTo(29,30);ctx.lineTo(0,44);ctx.lineTo(-29,30);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#fff';ctx.fillRect(-23,-12,17,10);ctx.fillRect(6,-12,17,10);ctx.fillStyle='#343044';ctx.fillRect(-8,22,16,5)}
-   if(['cat','bunny','bear'].includes(type)){ctx.fillStyle='#343044';ctx.beginPath();ctx.arc(-13,-4,3,0,Math.PI*2);ctx.arc(13,-4,3,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#343044';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-8,13);ctx.quadraticCurveTo(0,20,8,13);ctx.stroke()}
+   if(['cat','bowcat','bunny','bear'].includes(type)){ctx.fillStyle='#343044';ctx.beginPath();ctx.arc(-13,-4,3,0,Math.PI*2);ctx.arc(13,-4,3,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#343044';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-8,13);ctx.quadraticCurveTo(0,20,8,13);ctx.stroke()}
    ctx.restore();
  };
  ctx.textAlign='center';ctx.font='bold 27px Arial';ctx.fillStyle='#343044';ctx.fillText(theme.name,450,52);
@@ -173,7 +177,7 @@ if(Object.prototype.hasOwnProperty.call(characterStripThemes,layout)){
    ctx.save();ctx.beginPath();ctx.roundRect(x,y,w,h,14);ctx.clip();crop(images[i],x,y,w,h);ctx.restore();
    ctx.strokeStyle=theme.colors[i%theme.colors.length];ctx.lineWidth=5;ctx.beginPath();ctx.roundRect(x,y,w,h,14);ctx.stroke();ctx.restore();
    mascot(theme.characters[i%theme.characters.length],112,y+75,82,theme.colors[i%theme.colors.length]);
-   mascot(theme.characters[(i+1)%theme.characters.length],788,y+h-72,78,theme.colors[(i+1)%theme.colors.length]);
+   mascot(theme.characters[(i+1)%theme.characters.length],788,y+h-72,78,theme.colors[(i+1)%theme.characters.length]);
    ctx.fillStyle='#343044';ctx.font='bold 14px Arial';ctx.textAlign='center';ctx.fillText(String(i+1).padStart(2,'0'),450,y+h+25);
  });
  if(caption){ctx.fillStyle='#343044';ctx.font='bold 22px Arial';ctx.textAlign='center';ctx.fillText(caption,450,c.height-40,800)}
