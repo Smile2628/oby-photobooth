@@ -59,7 +59,7 @@
 }
 @keyframes heroFadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 @keyframes heroArtIn{from{opacity:0;scale:.65}to{opacity:.55;scale:1}}
-@keyframes heroStripIn{from{opacity:0;transform:translateY(65px) rotate(-12deg) scale(.78)}to{opacity:1;transform:translateY(0) rotate(4deg) scale(1)}}
+@keyframes heroStripIn{from{opacity:0;transform:translateY(10px) rotate(-6deg) scale(.78)}to{opacity:1;transform:translateY(0) rotate(4deg) scale(1)}}
 @keyframes heroStripFloat{from{translate:0 0;rotate:4deg}to{translate:0 -12px;rotate:1deg}}
 .btn{transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,background-color .28s}
 .btn:hover{transform:translateY(-3px);box-shadow:0 9px 22px #28282420}
@@ -140,7 +140,7 @@
 .frame-selected{font-size:13px;margin:8px 0;color:#66554b}
 @media(max-width:900px){#layouts.frame-browser{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){
- .art{min-height:446px}.brand-name{font-size:10px}.brand-by,.brand-by a{font-size:8px}
+ .art{min-height:462px}.brand-name{font-size:10px}.brand-by,.brand-by a{font-size:8px}
  .nav a.btn{font-size:11px;padding:12px}.site-header{padding:0 4%}
  .frame-browser .preview{height:158px;flex:0 0 158px}
  .frame-browser .template{padding:8px 8px 15px}.frame-browser .template h3{font-size:18px}
@@ -1381,9 +1381,9 @@ if (!reduceMotion) {
     .from('.hero .actions > *', { opacity: 0, y: 15, stagger: .12, duration: .6 }, '-=.42')
     .from('.hero > div:first-child > .eyebrow:last-child', { opacity: 0, letterSpacing: '.32em', duration: .7 }, '-=.25')
     .from('.art:before,.art:after', { opacity: 0, scale: .65, stagger: .12, duration: 1.1 }, '-=1')
-    .from('.strip', { opacity: 0, y: 65, rotation: -12, scale: .78, duration: 1.15, ease: 'back.out(1.35)' }, '-=.9');
+    .from('.strip', { opacity: 0, y: 10, rotation: -6, scale: .88, duration: 1.15, ease: 'back.out(1.35)' }, '-=.9');
 
-  gsap.to('.strip', { y: -12, rotation: 1, duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 1.2 });
+  gsap.fromTo('.strip', {y:0, rotation:3}, { y: -8, rotation: 1, duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1, immediateRender:false, delay: 3 });
 
   // Gentle pointer parallax on desktop only.
   if (matchMedia('(pointer:fine)').matches) {
@@ -1393,9 +1393,9 @@ if (!reduceMotion) {
     art.addEventListener('pointermove', (event) => {
       const r = art.getBoundingClientRect();
       moveX((event.clientX - r.left - r.width / 2) * .045);
-      moveY(-12 + (event.clientY - r.top - r.height / 2) * .035);
+      moveY(-6 + (event.clientY - r.top - r.height / 2) * .035);
     });
-    art.addEventListener('pointerleave', () => { moveX(0); moveY(-12); });
+    art.addEventListener('pointerleave', () => { moveX(0); moveY(-6); });
   }
 
   // Section titles reveal with a soft mask instead of a simple upward slide.
