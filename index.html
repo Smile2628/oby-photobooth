@@ -143,10 +143,10 @@ function draw(){let c=$('result'),ctx=c.getContext('2d'),bg=$('background').valu
 // Stable renderer for the nine newer templates. It deliberately uses direct image crops
 // so a decorative clipping path cannot prevent photos from appearing.
 if(['oval','arch','circles','heart','ticket','story','mini','mosaic','tilt','kawaii','flower','cloud','ribbon','diamond','hexagon','star','denim','polkadot','airmail','scrapbook2','pastel','coquette','gingham','newspaper','contact','cherry','cd','lace','stickerdiary'].includes(layout)){
-  const isCuteLayout=['kawaii','flower','cloud','ribbon'].includes(layout),isGridAdjustable=layout!=='story',gap=isCuteLayout?58:26,pad=isCuteLayout?62:42,gridValue=$('gridSize').value,cols=isGridAdjustable?(gridValue==='auto'?Math.max(1,Math.ceil(Math.sqrt(n))):Math.max(1,+gridValue)):2,recentGridScale=isGridAdjustable?(900-pad*2-gap*(cols-1))/cols/390:1;
-  const cardW=layout==='mini'?260:390,cardH=layout==='oval'?430:layout==='circles'?350:layout==='heart'?360:layout==='ticket'?500:layout==='tilt'?440:layout==='arch'?470:layout==='mosaic'?360:['kawaii','flower','cloud','ribbon'].includes(layout)?430:['denim','polkadot','airmail','scrapbook2','pastel','coquette','gingham','newspaper','contact','cherry','cd','lace','stickerdiary'].includes(layout)?500:420;
+  const isCuteLayout=['kawaii','flower','cloud','ribbon'].includes(layout),gridGap=24,pad=36,gridValue=$('gridSize').value,cols=layout==='story'?2:(gridValue==='auto'?Math.max(1,Math.ceil(Math.sqrt(n))):Math.max(1,+gridValue)),recentGridScale=(900-pad*2-gridGap*(cols-1))/(390*cols);
+  const cardH=layout==='oval'?430:layout==='circles'?350:layout==='heart'?390:layout==='ticket'?500:layout==='tilt'?440:layout==='arch'?470:layout==='mosaic'?410:isCuteLayout?490:['denim','polkadot','airmail','scrapbook2','pastel','coquette','gingham','newspaper','contact','cherry','cd','lace','stickerdiary'].includes(layout)?500:420;
   const rows=layout==='story'?1:Math.ceil(n/cols);
-  c.width=900;c.height=layout==='story'?1500:pad*2+rows*(cardH*recentGridScale+gap)-gap+(isCuteLayout?30:0);
+  c.width=900;c.height=layout==='story'?1500:pad*2+rows*(cardH*recentGridScale+gridGap)-gridGap;
   ctx.fillStyle=bg;ctx.fillRect(0,0,c.width,c.height);
   const drawPhoto=(im,x,y,w,h,index,kind)=>{
     const shaped=['oval','circles','heart','diamond','hexagon','star'].includes(kind);
@@ -194,14 +194,13 @@ if(['oval','arch','circles','heart','ticket','story','mini','mosaic','tilt','kaw
   }else{
     for(let i=0;i<n;i++){
       const col=i%cols,row=Math.floor(i/cols);
-      const recentScale=recentGridScale;
-      const x=pad+col*(390*recentScale+gap);
-      const y=pad+row*(cardH*recentScale+gap);
-      let w=(layout==='mini'?220:350)*recentScale,h=cardH*recentScale;
+      ctx.save();ctx.translate(pad+col*(390*recentGridScale+gridGap),pad+row*(cardH*recentGridScale+gridGap));ctx.scale(recentGridScale,recentGridScale);
+      const x=0,y=0;
+      let w=layout==='mini'?220:350,h=cardH;
       if(layout==='oval'){w=330;h=360}
       if(layout==='circles'){w=310;h=310}
-       if(['diamond','hexagon','star'].includes(layout)){w=350;h=350}
-       if(['denim','polkadot','airmail','scrapbook2','pastel','coquette','gingham','newspaper','contact','cherry','cd','lace','stickerdiary'].includes(layout)){w=350;h=430}
+      if(['diamond','hexagon','star'].includes(layout)){w=350;h=350}
+      if(['denim','polkadot','airmail','scrapbook2','pastel','coquette','gingham','newspaper','contact','cherry','cd','lace','stickerdiary'].includes(layout)){w=350;h=430}
       if(layout==='heart'){w=350;h=300}
       if(layout==='ticket'){w=350;h=390}
       if(layout==='tilt'){w=350;h=390}
@@ -266,6 +265,7 @@ if(['oval','arch','circles','heart','ticket','story','mini','mosaic','tilt','kaw
         }else drawPhoto(images[i],x,y,w,h,i,layout);
       if(layout==='arch'){ctx.fillStyle=ink;ctx.font='13px Arial';ctx.textAlign='center';ctx.fillText('ARCHIVE  /  '+String(i+1).padStart(2,'0'),x+w/2,y+h+27)}
       if(layout==='mini'){ctx.fillStyle=ink;ctx.font='12px monospace';ctx.textAlign='center';ctx.fillText('MINI PRINT  /  '+String(i+1).padStart(2,'0'),x+w/2,y+h+26)}
+      ctx.restore();
     }
   }
   drawStickers(ctx,c);return;
