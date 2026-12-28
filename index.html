@@ -148,15 +148,22 @@ if(['oval','arch','circles','heart','ticket','story','mini','mosaic','tilt','kaw
   const rows=layout==='story'?1:Math.ceil(n/cols);
   c.width=900;c.height=layout==='story'?1500:pad*2+rows*(cardH*recentGridScale+gridGap)-gridGap;
   ctx.fillStyle=bg;ctx.fillRect(0,0,c.width,c.height);
-  if(layout==='mosaic'&&gridValue==='2'){
-    const gap=24,pad=36,colW=390*recentGridScale,heights=[350*recentGridScale,285*recentGridScale],columnY=[pad,pad];
-    for(let i=0;i<n;i++){
-      const col=i%2,slot=Math.floor(i/2),h=heights[(slot+col)%2],x=pad+col*(colW+gap),y=columnY[col];
-      ctx.save();ctx.fillStyle='rgba(255,255,255,.96)';ctx.shadowColor='rgba(40,30,20,.14)';ctx.shadowBlur=10;ctx.shadowOffsetY=4;ctx.beginPath();ctx.roundRect(x,y,colW,h,18);ctx.fill();ctx.restore();
-      ctx.save();ctx.beginPath();ctx.roundRect(x,y,colW,h,18);ctx.clip();crop(images[i],x,y,colW,h);ctx.restore();
-      columnY[col]+=h+gap;
-    }
-    c.height=Math.max(pad*2,columnY[0]-gap+pad,columnY[1]-gap+pad);
+  if(layout==='mosaic'){
+    const masonryGap=24,masonryPad=36,masonryCols=cols;
+    const masonryColW=(900-masonryPad*2-masonryGap*(masonryCols-1))/masonryCols;
+    const masonryY=Array(masonryCols).fill(masonryPad);
+    const masonryItems=Array.from({length:n},(_,i)=>{
+      const col=i%masonryCols,h=masonryColW*(i%3===0?.9:.73),x=masonryPad+col*(masonryColW+masonryGap),y=masonryY[col];
+      masonryY[col]+=h+masonryGap;
+      return{x,y,w:masonryColW,h};
+    });
+    const masonryHeight=Math.max(masonryPad*2,...masonryItems.map(item=>item.y+item.h+masonryPad));
+    c.height=masonryHeight;
+    ctx.fillStyle=bg;ctx.fillRect(0,0,c.width,c.height);
+    masonryItems.forEach((item,i)=>{
+      ctx.save();ctx.fillStyle='rgba(255,255,255,.96)';ctx.shadowColor='rgba(40,30,20,.14)';ctx.shadowBlur=10;ctx.shadowOffsetY=4;ctx.beginPath();ctx.roundRect(item.x,item.y,item.w,item.h,18);ctx.fill();ctx.restore();
+      ctx.save();ctx.beginPath();ctx.roundRect(item.x,item.y,item.w,item.h,18);ctx.clip();crop(images[i],item.x,item.y,item.w,item.h);ctx.restore();
+    });
     drawStickers(ctx,c);return;
   }
   const drawPhoto=(im,x,y,w,h,index,kind)=>{
