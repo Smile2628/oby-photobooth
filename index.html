@@ -143,7 +143,7 @@ function draw(){let c=$('result'),ctx=c.getContext('2d'),bg=$('background').valu
 // Stable renderer for the nine newer templates. It deliberately uses direct image crops
 // so a decorative clipping path cannot prevent photos from appearing.
 if(['oval','arch','circles','heart','ticket','story','mini','mosaic','tilt','kawaii','flower','cloud','ribbon','diamond','hexagon','star','denim','polkadot','airmail','scrapbook2','pastel','coquette','gingham','newspaper','contact','cherry','cd','lace','stickerdiary'].includes(layout)){
-  const isCuteLayout=['kawaii','flower','cloud','ribbon'].includes(layout),gridGap=24,pad=36,gridValue=$('gridSize').value,cols=layout==='story'?2:(gridValue==='auto'?Math.max(1,Math.ceil(Math.sqrt(n))):Math.max(1,+gridValue)),recentGridScale=(900-pad*2-gridGap*(cols-1))/(390*cols);
+  const isCuteLayout=['kawaii','flower','cloud','ribbon'].includes(layout),gridGap=isCuteLayout?48:24,pad=isCuteLayout?44:36,gridValue=$('gridSize').value,cols=layout==='story'?2:(gridValue==='auto'?Math.max(1,Math.ceil(Math.sqrt(n))):Math.max(1,+gridValue)),recentGridScale=(900-pad*2-gridGap*(cols-1))/(390*cols);
   const cardH=layout==='oval'?430:layout==='circles'?350:layout==='heart'?390:layout==='ticket'?500:layout==='tilt'?440:layout==='arch'?470:layout==='mosaic'?410:isCuteLayout?490:['denim','polkadot','airmail','scrapbook2','pastel','coquette','gingham','newspaper','contact','cherry','cd','lace','stickerdiary'].includes(layout)?500:420;
   const rows=layout==='story'?1:Math.ceil(n/cols);
   c.width=900;c.height=layout==='story'?1500:pad*2+rows*(cardH*recentGridScale+gridGap)-gridGap;
