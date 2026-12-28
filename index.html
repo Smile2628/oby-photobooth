@@ -152,7 +152,7 @@ const characterStripThemes={
 };
 if(Object.prototype.hasOwnProperty.call(characterStripThemes,layout)){
  const theme=characterStripThemes[layout],photoH=420,gap=42,top=125,bottom=105;
- c.width=900;c.height=top+n*photoH+Math.max(0,n-1)*gap+bottom;ctx.clearRect(0,0,c.width,c.height);
+ c.width=900;c.height=top+n*photoH+Math.max(0,n-1)*gap+bottom;ctx.fillStyle=bg;ctx.fillRect(0,0,c.width,c.height);
  const mascot=(type,cx,cy,size,color)=>{
    ctx.save();ctx.translate(cx,cy);ctx.scale(size/100,size/100);
    ctx.lineWidth=5;ctx.lineJoin='round';ctx.strokeStyle='#343044';ctx.fillStyle=color;
