@@ -194,7 +194,7 @@ if(['oval','arch','circles','heart','ticket','story','mini','mosaic','tilt','kaw
   }else{
     for(let i=0;i<n;i++){
       const col=i%cols,row=Math.floor(i/cols);
-      ctx.save();ctx.translate(pad+col*(390*recentGridScale+gridGap),pad+row*(cardH*recentGridScale+gridGap));ctx.scale(recentGridScale,recentGridScale);
+      ctx.save();ctx.translate(pad+col*(390*recentGridScale+gridGap)+20*recentGridScale,pad+row*(cardH*recentGridScale+gridGap));ctx.scale(recentGridScale,recentGridScale);
       const x=0,y=0;
       let w=layout==='mini'?220:350,h=cardH;
       if(layout==='oval'){w=330;h=360}
