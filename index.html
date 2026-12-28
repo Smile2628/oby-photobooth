@@ -151,7 +151,7 @@ const characterStripThemes={
  magic:{name:'MAGIC CREW',colors:['#c5a7e8','#f0a9cf','#9bcbd5'],characters:['bowcat','alien','frog']}
 };
 if(Object.prototype.hasOwnProperty.call(characterStripThemes,layout)){
- const readyPhotos=photos.map((src,i)=>{let im=images[i];if(!im){im=new Image();images[i]=im;im.onload=()=>draw();im.onerror=()=>say('Ada foto yang gagal dimuat. Coba unggah ulang foto tersebut.');im.src=src}return im.complete&&im.naturalWidth>0?im:null});
+ const readyPhotos=photos.map((src,i)=>{let im=images[i];if(!im||(im.complete&&!im.naturalWidth)){im=new Image();images[i]=im;im.onload=()=>draw();im.onerror=()=>say('Ada foto yang gagal dimuat. Coba unggah ulang foto tersebut.');im.src=src}else if(!im.complete){im.addEventListener('load',()=>draw(),{once:true});im.addEventListener('error',()=>say('Ada foto yang gagal dimuat. Coba unggah ulang foto tersebut.'),{once:true})}return im.complete&&im.naturalWidth>0?im:null});
  if(readyPhotos.some(im=>!im))return;
  const theme=characterStripThemes[layout],photoH=420,gap=42,top=125,bottom=105;
  c.width=900;c.height=top+n*photoH+Math.max(0,n-1)*gap+bottom;ctx.fillStyle=bg;ctx.fillRect(0,0,c.width);
