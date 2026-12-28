@@ -143,10 +143,10 @@ function draw(){let c=$('result'),ctx=c.getContext('2d'),bg=$('background').valu
 // Stable renderer for the nine newer templates. It deliberately uses direct image crops
 // so a decorative clipping path cannot prevent photos from appearing.
 if(['oval','arch','circles','heart','ticket','story','mini','mosaic','tilt','kawaii','flower','cloud','ribbon','diamond','hexagon','star','denim','polkadot','airmail','scrapbook2','pastel','coquette','gingham','newspaper','contact','cherry','cd','lace','stickerdiary'].includes(layout)){
-  const isCuteLayout=['kawaii','flower','cloud','ribbon'].includes(layout),gridGap=isCuteLayout?48:24,pad=isCuteLayout?44:36,gridValue=$('gridSize').value,cols=layout==='story'?2:(gridValue==='auto'?Math.max(1,Math.ceil(Math.sqrt(n))):Math.max(1,+gridValue)),recentGridScale=(900-pad*2-gridGap*(cols-1))/(390*cols);
+  const isCuteLayout=['kawaii','flower','cloud','ribbon'].includes(layout),gridGapX=isCuteLayout?48:24,gridGapY=isCuteLayout?90:24,pad=isCuteLayout?44:36,gridValue=$('gridSize').value,cols=layout==='story'?2:(gridValue==='auto'?Math.max(1,Math.ceil(Math.sqrt(n))):Math.max(1,+gridValue)),recentGridScale=(900-pad*2-gridGapX*(cols-1))/(390*cols);
   const cardH=layout==='oval'?430:layout==='circles'?350:layout==='heart'?390:layout==='ticket'?500:layout==='tilt'?440:layout==='arch'?470:layout==='mosaic'?410:isCuteLayout?490:['denim','polkadot','airmail','scrapbook2','pastel','coquette','gingham','newspaper','contact','cherry','cd','lace','stickerdiary'].includes(layout)?500:420;
   const rows=layout==='story'?1:Math.ceil(n/cols);
-  c.width=900;c.height=layout==='story'?1500:pad*2+rows*(cardH*recentGridScale+gridGap)-gridGap;
+  c.width=900;c.height=layout==='story'?1500:pad*2+rows*(cardH*recentGridScale+gridGapY)-gridGapY;
   ctx.fillStyle=bg;ctx.fillRect(0,0,c.width,c.height);
   if(layout==='mosaic'){
     const masonryGap=24,masonryPad=36,masonryCols=cols;
@@ -212,7 +212,7 @@ if(['oval','arch','circles','heart','ticket','story','mini','mosaic','tilt','kaw
   }else{
     for(let i=0;i<n;i++){
       const col=i%cols,row=Math.floor(i/cols);
-      ctx.save();ctx.translate(pad+col*(390*recentGridScale+gridGap)+20*recentGridScale,pad+row*(cardH*recentGridScale+gridGap));ctx.scale(recentGridScale,recentGridScale);
+      ctx.save();ctx.translate(pad+col*(390*recentGridScale+gridGapX)+20*recentGridScale,pad+row*(cardH*recentGridScale+gridGapY));ctx.scale(recentGridScale,recentGridScale);
       const x=0,y=0;
       let w=layout==='mini'?220:350,h=cardH;
       if(layout==='oval'){w=330;h=360}
