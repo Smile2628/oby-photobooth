@@ -237,8 +237,12 @@ if(['oval','arch','circles','heart','ticket','story','mini','mosaic','tilt','kaw
            ctx.strokeStyle='rgba(235,240,245,.5)';ctx.setLineDash([4,8]);ctx.strokeRect(fx+9,fy+9,fw-18,fh-18);ctx.setLineDash([]);ctx.fillStyle='#f0e8dc';for(let sy=fy+28;sy<fy+fh-18;sy+=42){ctx.beginPath();ctx.arc(fx+13,sy,5,0,Math.PI*2);ctx.arc(fx+fw-13,sy,5,0,Math.PI*2);ctx.fill()}ctx.restore();
            crop(images[i],x+24,y+16,w-48,h-72);ctx.fillStyle='#fff1d9';ctx.textAlign='center';ctx.font='italic 18px Georgia';ctx.fillText(caption||'ONE STEP AT A TIME',x+w/2,y+h-22);
          }else if(layout==='polkadot'){
-           ctx.fillStyle='#49352f';ctx.fillRect(fx,fy,fw,fh);ctx.fillStyle='#f5e7d0';for(let py=fy+16;py<=fy+fh-16;py+=30)for(let px=fx+16;px<=fx+fw-35;px+=30){ctx.beginPath();ctx.arc(px,py,5,0,Math.PI*2);ctx.fill()}
-           ctx.fillStyle='#f1dfbd';ctx.fillRect(x+10,y+10,w-20,h-20);ctx.fillStyle='#fff8e9';ctx.fillRect(x+22,y+22,w-44,h-44);ctx.strokeStyle='rgba(89,70,59,.35)';ctx.lineWidth=2;ctx.strokeRect(x+22,y+22,w-44,h-44);crop(images[i],x+34,y+34,w-68,h-112);ctx.fillStyle='#59463b';ctx.textAlign='center';ctx.font='italic 18px Georgia';ctx.fillText(caption||'little memories',x+w/2,y+h-38);
+           ctx.fillStyle='#49352f';ctx.fillRect(fx,fy,fw,fh);
+           ctx.fillStyle='#f1dfbd';ctx.fillRect(x+10,y+10,w-20,h-20);ctx.fillStyle='#fff8e9';ctx.fillRect(x+22,y+22,w-44,h-44);
+           ctx.fillStyle='#f5e7d0';
+           for(let px=fx+11;px<=fx+fw-11;px+=30){for(const py of [fy+11,fy+fh-11]){ctx.beginPath();ctx.arc(px,py,5,0,Math.PI*2);ctx.fill()}}
+           for(let py=fy+41;py<=fy+fh-41;py+=30){for(const px of [fx+11,fx+fw-11]){ctx.beginPath();ctx.arc(px,py,5,0,Math.PI*2);ctx.fill()}}
+           ctx.strokeStyle='rgba(89,70,59,.35)';ctx.lineWidth=2;ctx.strokeRect(x+22,y+22,w-44,h-44);crop(images[i],x+34,y+34,w-68,h-112);ctx.fillStyle='#59463b';ctx.textAlign='center';ctx.font='italic 18px Georgia';ctx.fillText(caption||'little memories',x+w/2,y+h-38);
          }else if(layout==='airmail'){
            ctx.fillStyle='#f5ead6';ctx.fillRect(fx,fy,fw,fh);ctx.save();ctx.lineWidth=8;ctx.setLineDash([13,8]);ctx.strokeStyle='#b65f5c';ctx.strokeRect(fx+5,fy+5,fw-10,fh-10);ctx.lineDashOffset=10;ctx.strokeStyle='#526f91';ctx.strokeRect(fx+5,fy+5,fw-10,fh-10);ctx.setLineDash([]);ctx.restore();ctx.fillStyle='#fffdf7';ctx.fillRect(x+12,y+12,w-24,h-92);crop(images[i],x+22,y+22,w-44,h-120);ctx.fillStyle='#5d5145';ctx.textAlign='left';ctx.font='italic 18px Georgia';ctx.fillText(caption||'Greetings from OBY',x+18,y+h-48);ctx.strokeStyle='#b9a68c';ctx.strokeRect(x+w-68,y+14,48,55);ctx.strokeRect(x+w-61,y+21,34,40);
          }else if(layout==='scrapbook2'){
