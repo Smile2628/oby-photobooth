@@ -171,10 +171,11 @@ if(Object.prototype.hasOwnProperty.call(characterStripThemes,layout)){
  };
  ctx.textAlign='center';ctx.font='bold 27px Arial';ctx.fillStyle='#343044';ctx.fillText(theme.name,450,52);
  ctx.font='15px Arial';ctx.fillStyle='#777080';ctx.fillText('little characters • big memories',450,82);
+ const photoFor=(index)=>{let im=images[index];if(!im&&photos[index]){im=new Image();images[index]=im;im.onload=()=>draw();im.onerror=()=>say('Ada foto yang gagal dimuat. Coba unggah ulang foto tersebut.');im.src=photos[index]}return im&&im.complete&&im.naturalWidth>0?im:null};
  photos.forEach((_,i)=>{
-   const y=top+i*(photoH+gap),x=180,w=540,h=photoH;
+   const y=top+i*(photoH+gap),x=180,w=540,h=photoH,photo=photoFor(i);
    ctx.save();ctx.strokeStyle=theme.colors[i%theme.colors.length];ctx.lineWidth=8;ctx.setLineDash([13,10]);ctx.strokeRect(x-5,y-5,w+10,h+10);ctx.setLineDash([]);
-   ctx.save();ctx.beginPath();ctx.roundRect(x,y,w,h,14);ctx.clip();crop(images[i],x,y,w,h);ctx.restore();
+   ctx.save();ctx.beginPath();ctx.roundRect(x,y,w,h,14);ctx.clip();if(photo)crop(photo,x,y,w,h);ctx.restore();
    ctx.strokeStyle=theme.colors[i%theme.colors.length];ctx.lineWidth=5;ctx.beginPath();ctx.roundRect(x,y,w,h,14);ctx.stroke();ctx.restore();
    mascot(theme.characters[i%theme.characters.length],112,y+75,82,theme.colors[i%theme.colors.length]);
    mascot(theme.characters[(i+1)%theme.characters.length],788,y+h-72,78,theme.colors[(i+1)%theme.characters.length]);
