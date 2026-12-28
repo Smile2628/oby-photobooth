@@ -151,6 +151,8 @@ const characterStripThemes={
  magic:{name:'MAGIC CREW',colors:['#c5a7e8','#f0a9cf','#9bcbd5'],characters:['bowcat','alien','frog']}
 };
 if(Object.prototype.hasOwnProperty.call(characterStripThemes,layout)){
+ const readyPhotos=photos.map((src,i)=>{let im=images[i];if(!im){im=new Image();images[i]=im;im.onload=()=>draw();im.onerror=()=>say('Ada foto yang gagal dimuat. Coba unggah ulang foto tersebut.');im.src=src}return im.complete&&im.naturalWidth>0?im:null});
+ if(readyPhotos.some(im=>!im))return;
  const theme=characterStripThemes[layout],photoH=420,gap=42,top=125,bottom=105;
  c.width=900;c.height=top+n*photoH+Math.max(0,n-1)*gap+bottom;ctx.fillStyle=bg;ctx.fillRect(0,0,c.width);
  const mascot=(type,cx,cy,size,color)=>{
@@ -173,7 +175,7 @@ if(Object.prototype.hasOwnProperty.call(characterStripThemes,layout)){
  ctx.font='15px Arial';ctx.fillStyle='#777080';ctx.fillText('little characters • big memories',450,82);
 
  photos.forEach((_,i)=>{
-   const y=top+i*(photoH+gap),x=180,w=540,h=photoH,photo=photoFor(i);
+   const y=top+i*(photoH+gap),x=180,w=540,h=photoH,photo=readyPhotos[i];
    ctx.save();ctx.strokeStyle=theme.colors[i%theme.colors.length];ctx.lineWidth=8;ctx.setLineDash([13,10]);ctx.strokeRect(x-5,y-5,w+10,h+10);ctx.setLineDash([]);
    ctx.save();ctx.beginPath();ctx.roundRect(x,y,w,h,14);ctx.clip();if(photo)crop(photo,x,y,w,h);ctx.restore();
    ctx.strokeStyle=theme.colors[i%theme.colors.length];ctx.lineWidth=5;ctx.beginPath();ctx.roundRect(x,y,w,h,14);ctx.stroke();ctx.restore();
