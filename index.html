@@ -230,7 +230,9 @@ body.booth-open{overflow:hidden}
 #cameraPanel.expanded #cameraExtras{justify-content:center}
 @media(max-height:500px) and (orientation:landscape){#cameraPanel.expanded .camera-stage{grid-row:1/5}#cameraPanel.expanded #cameraExtras{margin:0}#cameraPanel.expanded .status{grid-column:2}}
 #cancelRetake,.shot button.retake{position:static;width:auto;height:auto;min-height:34px;border:1px solid #ddd4ca;border-radius:5px;font:600 12px var(--sans);background:#fffaf4;color:#704539;cursor:pointer}
-.shot button.retake{width:100%;margin-top:4px;padding:4px}
+#gallery .shot>button.retake{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;height:36px;margin-top:6px;padding:0 6px;font-size:13px;line-height:1.2}
+.dark #gallery .shot>button.retake:not([aria-pressed=true]){background:#39363a;border-color:#615959;color:#f7efe6}
+.dark #removeSticker,.dark #clearStickers{background:#39363a!important;border-color:#615959!important;color:#f7efe6;font-size:12px!important}
 .shot button.retake[aria-pressed=true]{background:#704539;color:white}
 #positionBox{margin:16px 0;padding:14px;background:#f8f5f0;border-radius:9px}
 #positionBox label{display:grid;grid-template-columns:76px minmax(0,1fr) 43px;align-items:center;gap:6px;font:500 13px var(--sans);letter-spacing:0;margin:8px 0}
