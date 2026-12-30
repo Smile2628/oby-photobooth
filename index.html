@@ -284,7 +284,45 @@ html.dark{color-scheme:dark;--paper:#1b1b1e;--ink:#f7efe6;--muted:#c4bab1;--line
 <section class="studio" id="studio"><div class="wrap"><div class="heading"><div class="eyebrow">YOUR PERSONAL PHOTO SPACE</div><h2>Let's take a <em>moment</em></h2><p>Allow camera access, then capture as many photos as you like.</p></div><div class="studio-grid"><div class="panel" id="cameraPanel"><div class="camera-stage"><video id="video" autoplay playsinline muted></video><div id="liveSignature" aria-hidden="true" hidden></div><div class="live-frame theme-classic" id="liveFrame"></div><div class="camera-placeholder" id="placeholder">Your camera goes here<small>Press Start Camera and allow access</small></div><div class="camera-top"><span>OBY PHOTOBOOTH</span><span id="live">READY</span></div><div class="count" id="count"></div></div><div id="cameraExtras"><label for="liveFilter">LIVE FILTER</label><select id="liveFilter"></select><button type="button" id="soundToggle" aria-label="Countdown and shutter sound" aria-pressed="false">Sound off</button><button type="button" id="cancelRetake" hidden></button></div><div class="camera-controls"><div><label for="timer">COUNTDOWN</label><br><select id="timer"><option value="0">Off</option><option value="3" selected>3 seconds</option><option value="5">5 seconds</option><option value="10">10 seconds</option></select></div><div><label for="burst">BURST</label><br><select id="burst"><option value="1">1 photo</option><option value="3">3 photos</option><option value="5">5 photos</option></select></div><button class="shutter" id="capture" disabled aria-label="Ambil foto"><span></span></button><button class="btn" id="start">Start Camera ↗</button></div><div class="actions"><button class="btn" id="switch" disabled>Switch camera ↔</button><label class="btn light" for="photoUpload">Add photos +</label><input id="photoUpload" type="file" accept="image/*" multiple hidden><button class="btn" id="stop" disabled>Stop</button><button type="button" id="expandCamera" aria-pressed="false">Fullscreen</button></div><p class="notice">Your photos stay in this browser. They are not uploaded to a server. Camera access requires HTTPS or localhost.</p><p class="status" id="status" role="status"></p></div><aside class="panel"><div class="gallery-head"><div><div class="eyebrow">YOUR SESSION</div><h3>Your shots <span id="total">0</span></h3></div><button class="text-link" id="clear" disabled>Clear all</button></div><p class="notice">Drag the grip or use the arrows to reorder photos.</p><div class="session-actions"><button type="button" data-history="undo" disabled>↶ Undo</button><button type="button" data-history="redo" disabled>↷ Redo</button></div><p class="status" id="shotStatus" role="status"></p><div class="gallery" id="gallery" data-lenis-prevent><div class="empty" id="empty">＋<br>Your photo collection<br>will appear here.</div></div><button class="btn" id="toEditor" disabled>Continue to editor →</button>
 <div class="gif-tools"><label for="gifSpeed">GIF SPEED</label><select id="gifSpeed"><option value="25">Fast · 0.25 s</option><option value="50" selected>Normal · 0.5 s</option><option value="100">Slow · 1 s</option></select><button type="button" id="saveGif" disabled>Download GIF ↓</button></div>
 <p class="notice" id="gifStatus" role="status">Minimal 2 foto. GIF mengikuti urutan foto asli di galeri, tanpa template.</p></aside></div></div></section>
-<section class="editor wrap" id="editor"><div class="heading"><div class="eyebrow">MAKE IT YOURS</div><h2>Your photos, your <em>style</em></h2><p>Choose a layout, add a caption, then download your creation.</p></div><div class="session-actions"><button type="button" data-history="undo" disabled>↶ Undo</button><button type="button" data-history="redo" disabled>↷ Redo</button><div id="comparePhotos" role="group" aria-label="Compare photo effects"><button type="button" id="beforePhoto" aria-pressed="false" disabled>Before</button><button type="button" id="afterPhoto" aria-pressed="true" disabled>After</button></div></div><div class="editor-grid"><div class="canvas-wrap"><canvas id="result" width="900" height="1400"></canvas></div><div class="editor-controls"><div class="control"><label>01 / CHOOSE A TEMPLATE</label><div class="options" id="layouts"><button class="active" data-layout="strip">Vertical Strip</button><button data-layout="cartoon">Cartoon Club Strip</button><button data-layout="hero">Hero Squad Strip</button><button data-layout="space">Space Buddies Strip</button><button data-layout="animal">Animal Friends Strip</button><button data-layout="comicfriends">Comic Sidekicks Strip</button><button data-layout="magic">Magic Crew Strip</button><button data-layout="musicstrip">Music Memories Strip</button><button data-layout="pack-cinema">Cinema Ticket Strip</button><button data-layout="pack-receipt">Receipt Strip</button><button data-layout="pack-game">Retro Game Strip</button><button data-layout="pack-passport">Passport Strip</button><button data-layout="pack-postage">Postage Stamp Strip</button><button data-layout="pack-mixtape">Mixtape Strip</button><button data-layout="pack-desktop">Retro Computer Strip</button><button data-layout="pack-teddy">Teddy Plush Strip</button><button data-layout="pack-vending">Vending Machine Strip</button><button data-layout="pack-letter">Love Letter Strip</button><button data-layout="polaroid">Retro Polaroid</button><button data-layout="vintage">Kodak Film Look</button><button data-layout="grid">Photo Dump Grid</button><button data-layout="film">35mm Film Roll</button><button data-layout="photocard">K-Pop Photocard</button><button data-layout="postcard">Travel Postcard</button><button data-layout="four">Four-Photo Dump</button><button data-layout="korean">Life4Cuts Booth</button><button data-layout="scrapbook">Scrapbook Core</button><button data-layout="magazine">Editorial Cover</button><button data-layout="y2k">Y2K Cyber Flash</button><button data-layout="mood">Pinterest Moodboard</button><button data-layout="diary">Memory Journal</button><button data-layout="comic">Comic Pop</button><button data-layout="editorial">Minimalist Print</button><button data-layout="oval">Oval Portrait</button><button data-layout="arch">Arch Gallery</button><button data-layout="circles">Circle Moments</button><button data-layout="heart">Heart Collage</button><button data-layout="ticket">Photo Ticket</button><button data-layout="story">Story Poster</button><button data-layout="mini">Mini Prints</button><button data-layout="mosaic">Masonry Mood</button><button data-layout="tilt">Tilted Prints</button><button data-layout="kawaii">Kawaii Sweetheart</button><button data-layout="flower">Flower Garden</button><button data-layout="cloud">Cloud Nine</button><button data-layout="ribbon">Ribbon Memories</button><button data-layout="diamond">Diamond Pop</button><button data-layout="hexagon">Hexa Frame</button><button data-layout="star">Starburst Snap</button><button data-layout="denim">Denim Film Strip</button><button data-layout="polkadot">Polka Dot Diary</button><button data-layout="airmail">Airmail Memories</button><button data-layout="scrapbook2">Vintage Scrapbook</button><button data-layout="pastel">Pastel Memory Card</button><button data-layout="coquette">Coquette Bow</button><button data-layout="gingham">Gingham Picnic</button><button data-layout="newspaper">Daily Newspaper</button><button data-layout="contact">Contact Sheet</button><button data-layout="cherry">Cherry Cola</button><button data-layout="cd">Dreamy CD</button><button data-layout="lace">Lace Doily</button><button data-layout="stickerdiary">Sticker Diary</button></div></div><div class="control hidden" id="gridSizeControl"><label for="gridSize">GRID SIZE / JUMLAH KOLOM</label><select id="gridSize"><option value="auto">Auto — menyesuaikan jumlah foto</option><option value="2">2 × 2</option><option value="3" selected>3 × 3</option><option value="4">4 × 4</option><option value="5">5 × 5</option><option value="6">6 × 6</option></select><p class="notice">Jika foto melebihi satu grid, baris tambahan akan dibuat otomatis.</p></div><div id="positionBox" hidden><label for="photoPick">Position</label><select id="photoPick" aria-label="Photo position"></select><label>Zoom<input type="range" id="pos0" min="100" max="300" value="100" aria-label="Zoom"><output id="out0"></output></label><label>Horizontal<input type="range" id="pos1" min="-100" max="100" value="0" aria-label="Horizontal"><output id="out1"></output></label><label>Vertical<input type="range" id="pos2" min="-100" max="100" value="0" aria-label="Vertical"><output id="out2"></output></label><div class="session-actions"><button type="button" id="resetPos">Reset position</button></div><p class="notice">Perbesar foto untuk menggeser ke semua arah.</p></div><div class="control"><label>02 / PHOTO FILTER</label><div class="options" id="filters"><button class="active" data-filter="normal">Original</button><button data-filter="mono">B&W</button><button data-filter="warm">Warm</button><button data-filter="vintage">Vintage</button><button data-filter="soft">Soft Glow</button><button data-filter="golden">Golden Hour</button><button data-filter="fade">Faded</button><button data-filter="cinematic">Cinematic</button><button data-filter="rose">Rose</button><button data-filter="cool">Cool</button><button data-filter="vivid">Vivid</button><button data-filter="matte">Matte</button><button data-filter="latte">Latte</button><button data-filter="flash">Digital Flash</button><button data-filter="disposable">Disposable Cam</button><button data-filter="film90">90s Film</button><button data-filter="dreamy">Dreamy</button><button data-filter="peach">Peachy</button><button data-filter="bluehour">Blue Hour</button><button data-filter="cherry">Cherry Pop</button><button data-filter="softpink">Soft Pink</button><button data-filter="blur">Blur</button><button data-filter="oby">OBY Signature</button></div><p class="notice">Pilih filter untuk memberi nuansa berbeda pada hasil fotomu.</p><div id="adjustments"><label>Brightness<input type="range" id="Brightness" min="0" max="200" value="100" aria-label="Brightness"><output id="BrightnessValue" for="Brightness">100%</output></label><label>Contrast<input type="range" id="Contrast" min="0" max="200" value="100" aria-label="Contrast"><output id="ContrastValue" for="Contrast">100%</output></label><label>Saturation<input type="range" id="Saturation" min="0" max="200" value="100" aria-label="Saturation"><output id="SaturationValue" for="Saturation">100%</output></label><button type="button" id="resetTone">Reset adjustments</button></div></div><div class="control"><label for="caption">03 / ADD A CAPTION</label><input id="caption" maxlength="32" value="CAPTURE YOUR MOMENTS"><select id="captionFont" aria-label="Caption font"><option value="">Font · Template default</option><option value="Arial, sans-serif">Sans · Arial</option><option value="Georgia, serif">Serif · Georgia</option><option value="'Courier New', monospace">Typewriter · Courier</option><option value="cursive">Handwriting</option></select></div><div class="control"><label for="background">04 / BACKGROUND COLOR</label><input id="background" type="color" value="#f7f4ed" style="height:42px;padding:4px"><div class="session-actions" id="bgTools"><input type="file" id="bgFile" accept="image/jpeg,image/png,image/webp" hidden><button type="button" id="chooseBg">Upload background</button><img id="bgThumb" alt="Background" hidden><button type="button" id="removeBg" hidden>Remove</button></div><p class="notice" id="bgInfo" role="status">JPG, PNG, WebP · Gambar diproses di perangkatmu.</p></div><div class="control"><label for="stampMode">DATE STAMP</label><select id="stampMode"><option value="">Off</option><option value="right">Bottom right</option><option value="left">Bottom left</option></select><p class="notice">Tanggal lokal pada setiap foto.</p></div>
+<section class="editor wrap" id="editor"><div class="heading"><div class="eyebrow">MAKE IT YOURS</div><h2>Your photos, your <em>style</em></h2><p>Choose a layout, add a caption, then download your creation.</p></div><div class="session-actions"><button type="button" data-history="undo" disabled>↶ Undo</button><button type="button" data-history="redo" disabled>↷ Redo</button><div id="comparePhotos" role="group" aria-label="Compare photo effects"><button type="button" id="beforePhoto" aria-pressed="false" disabled>Before</button><button type="button" id="afterPhoto" aria-pressed="true" disabled>After</button></div></div><div class="editor-grid"><div class="canvas-wrap"><canvas id="result" width="900" height="1400"></canvas></div><div class="editor-controls"><div class="control"><label>01 / CHOOSE A TEMPLATE</label><div class="options" id="layouts"><button class="active" data-layout="strip">Vertical Strip</button><button data-layout="cartoon">Cartoon Club Strip</button><button data-layout="hero">Hero Squad Strip</button><button data-layout="space">Space Buddies Strip</button><button data-layout="animal">Animal Friends Strip</button><button data-layout="comicfriends">Comic Sidekicks Strip</button><button data-layout="magic">Magic Crew Strip</button><button data-layout="musicstrip">Music Memories Strip</button><button data-layout="pack-cinema">Cinema Ticket Strip</button><button data-layout="pack-receipt">Receipt Strip</button><button data-layout="pack-game">Retro Game Strip</button><button data-layout="pack-passport">Passport Strip</button><button data-layout="pack-postage">Postage Stamp Strip</button><button data-layout="pack-mixtape">Mixtape Strip</button><button data-layout="pack-desktop">Retro Computer Strip</button><button data-layout="pack-teddy">Teddy Plush Strip</button><button data-layout="pack-vending">Vending Machine Strip</button><button data-layout="pack-letter">Love Letter Strip</button><button data-layout="polaroid">Retro Polaroid</button><button data-layout="vintage">Kodak Film Look</button><button data-layout="grid">Photo Dump Grid</button><button data-layout="film">35mm Film Roll</button><button data-layout="photocard">K-Pop Photocard</button><button data-layout="postcard">Travel Postcard</button><button data-layout="four">Four-Photo Dump</button><button data-layout="korean">Life4Cuts Booth</button><button data-layout="scrapbook">Scrapbook Core</button><button data-layout="magazine">Editorial Cover</button><button data-layout="y2k">Y2K Cyber Flash</button><button data-layout="mood">Pinterest Moodboard</button><button data-layout="diary">Memory Journal</button><button data-layout="comic">Comic Pop</button><button data-layout="editorial">Minimalist Print</button><button data-layout="oval">Oval Portrait</button><button data-layout="arch">Arch Gallery</button><button data-layout="circles">Circle Moments</button><button data-layout="heart">Heart Collage</button><button data-layout="ticket">Photo Ticket</button><button data-layout="story">Story Poster</button><button data-layout="mini">Mini Prints</button><button data-layout="mosaic">Masonry Mood</button><button data-layout="tilt">Tilted Prints</button><button data-layout="kawaii">Kawaii Sweetheart</button><button data-layout="flower">Flower Garden</button><button data-layout="cloud">Cloud Nine</button><button data-layout="ribbon">Ribbon Memories</button><button data-layout="diamond">Diamond Pop</button><button data-layout="hexagon">Hexa Frame</button><button data-layout="star">Starburst Snap</button><button data-layout="denim">Denim Film Strip</button><button data-layout="polkadot">Polka Dot Diary</button><button data-layout="airmail">Airmail Memories</button><button data-layout="scrapbook2">Vintage Scrapbook</button><button data-layout="pastel">Pastel Memory Card</button><button data-layout="coquette">Coquette Bow</button><button data-layout="gingham">Gingham Picnic</button><button data-layout="newspaper">Daily Newspaper</button><button data-layout="contact">Contact Sheet</button><button data-layout="cherry">Cherry Cola</button><button data-layout="cd">Dreamy CD</button><button data-layout="lace">Lace Doily</button><button data-layout="stickerdiary">Sticker Diary</button>
+<button data-layout="new-63" data-form="G" data-category="Classic" data-copy="Camera roll in a pocket screen">iPhone Gallery</button>
+<button data-layout="new-64" data-form="C" data-category="Classic" data-copy="Focus marks and exposure dials">Camera Viewfinder</button>
+<button data-layout="new-65" data-form="S" data-category="Vintage" data-copy="Analog tape and tracking lines">VHS Recording</button>
+<button data-layout="new-66" data-form="U" data-category="Vintage" data-copy="Woodgrain TV and tuning knobs">Retro Television</button>
+<button data-layout="new-67" data-form="S" data-category="Creative" data-copy="Photos in alternating chat bubbles">Chat Memories</button>
+<button data-layout="new-68" data-form="U" data-category="Vintage" data-copy="Silver digicam with a control wheel">Digital Camera</button>
+<button data-layout="new-69" data-form="G" data-category="Creative" data-copy="Mini browser windows on a lilac desktop">Browser Window</button>
+<button data-layout="new-70" data-form="S" data-category="Vintage" data-copy="Surveillance monitors and time codes">CCTV Strip</button>
+<button data-layout="new-71" data-form="S" data-category="Character" data-copy="Coffee cups and cinnamon capybaras">Capybara Café</button>
+<button data-layout="new-72" data-form="S" data-category="Character" data-copy="Fluffy white rabbits and pink mochi">Mochi Bunny</button>
+<button data-layout="new-73" data-form="S" data-category="Character" data-copy="Ginger kittens under the moon">Sleepy Cat</button>
+<button data-layout="new-74" data-form="S" data-category="Character" data-copy="Tiny green dinos and prehistoric eggs">Little Dinosaur</button>
+<button data-layout="new-75" data-form="S" data-category="Character" data-copy="Blushing octopuses and sea foam">Ocean Friends</button>
+<button data-layout="new-76" data-form="S" data-category="Character" data-copy="Snowflakes and penguins in scarves">Penguin Snow</button>
+<button data-layout="new-77" data-form="S" data-category="Character" data-copy="Golden ducks on a sunny pond">Duck Parade</button>
+<button data-layout="new-78" data-form="S" data-category="Character" data-copy="Ink pandas and bamboo leaves">Panda Bamboo</button>
+<button data-layout="new-79" data-form="S" data-category="Aesthetic" data-copy="Moon phases on a night sky">Midnight Blue</button>
+<button data-layout="new-80" data-form="S" data-category="Aesthetic" data-copy="Translucent lavender wings">Butterfly Dreams</button>
+<button data-layout="new-81" data-form="C" data-category="Aesthetic" data-copy="Sunset tones and a glowing horizon">Golden Hour</button>
+<button data-layout="new-82" data-form="C" data-category="Aesthetic" data-copy="A café menu with a matcha swirl">Matcha Latte</button>
+<button data-layout="new-83" data-form="S" data-category="Aesthetic" data-copy="Tiny berries and milky scallops">Strawberry Milk</button>
+<button data-layout="new-84" data-form="C" data-category="Aesthetic" data-copy="A strand of luminous pearls">Pearl Frame</button>
+<button data-layout="new-85" data-form="C" data-category="Aesthetic" data-copy="Translucent cards on blue glass">Glass Memories</button>
+<button data-layout="new-86" data-form="G" data-category="Aesthetic" data-copy="Black velvet and fine gold lines">Black Luxury</button>
+<button data-layout="new-87" data-form="G" data-category="Creative" data-copy="Interlocking colorful photo tiles">Puzzle Pieces</button>
+<button data-layout="new-88" data-form="U" data-category="Vintage" data-copy="Album sleeves and grooved vinyl">Vinyl Record</button>
+<button data-layout="new-89" data-form="U" data-category="Creative" data-copy="Illustrated hearts and diamond portraits">Playing Cards</button>
+<button data-layout="new-90" data-form="U" data-category="Creative" data-copy="Expressive brush marks and ink drops">Paint Splash</button>
+<button data-layout="new-91" data-form="G" data-category="Vintage" data-copy="Instant prints on a clothesline">Polaroid Laundry</button>
+<button data-layout="new-92" data-form="U" data-category="Creative" data-copy="Arcade claws and pastel prizes">Claw Machine</button>
+<button data-layout="new-93" data-form="P" data-category="Classic" data-copy="Your photos above this month">Photo Calendar</button>
+<button data-layout="new-94" data-form="G" data-category="Creative" data-copy="Fish and plants in a planted tank">Aquarium Memories</button>
+<button data-layout="new-95" data-form="P" data-category="Creative" data-copy="Birthday candles and confetti">Birthday Party</button>
+<button data-layout="new-96" data-form="C" data-category="Classic" data-copy="Mortarboard and gold tassels">Graduation Day</button>
+<button data-layout="new-97" data-form="G" data-category="Creative" data-copy="Friendship bracelets and photo tiles">Best Friends Forever</button>
+<button data-layout="new-98" data-form="S" data-category="Aesthetic" data-copy="Red hearts on a cream ribbon">Romantic Date</button>
+<button data-layout="new-99" data-form="P" data-category="Aesthetic" data-copy="Crescent moon and hanging lanterns">Ramadan Kareem</button>
+<button data-layout="new-100" data-form="P" data-category="Creative" data-copy="Navy and gold limited edition">OBY Signature</button></div></div><div class="control hidden" id="gridSizeControl"><label for="gridSize">GRID SIZE / JUMLAH KOLOM</label><select id="gridSize"><option value="auto">Auto — menyesuaikan jumlah foto</option><option value="2">2 × 2</option><option value="3" selected>3 × 3</option><option value="4">4 × 4</option><option value="5">5 × 5</option><option value="6">6 × 6</option></select><p class="notice">Jika foto melebihi satu grid, baris tambahan akan dibuat otomatis.</p></div><div id="positionBox" hidden><label for="photoPick">Position</label><select id="photoPick" aria-label="Photo position"></select><label>Zoom<input type="range" id="pos0" min="100" max="300" value="100" aria-label="Zoom"><output id="out0"></output></label><label>Horizontal<input type="range" id="pos1" min="-100" max="100" value="0" aria-label="Horizontal"><output id="out1"></output></label><label>Vertical<input type="range" id="pos2" min="-100" max="100" value="0" aria-label="Vertical"><output id="out2"></output></label><div class="session-actions"><button type="button" id="resetPos">Reset position</button></div><p class="notice">Perbesar foto untuk menggeser ke semua arah.</p></div><div class="control"><label>02 / PHOTO FILTER</label><div class="options" id="filters"><button class="active" data-filter="normal">Original</button><button data-filter="mono">B&W</button><button data-filter="warm">Warm</button><button data-filter="vintage">Vintage</button><button data-filter="soft">Soft Glow</button><button data-filter="golden">Golden Hour</button><button data-filter="fade">Faded</button><button data-filter="cinematic">Cinematic</button><button data-filter="rose">Rose</button><button data-filter="cool">Cool</button><button data-filter="vivid">Vivid</button><button data-filter="matte">Matte</button><button data-filter="latte">Latte</button><button data-filter="flash">Digital Flash</button><button data-filter="disposable">Disposable Cam</button><button data-filter="film90">90s Film</button><button data-filter="dreamy">Dreamy</button><button data-filter="peach">Peachy</button><button data-filter="bluehour">Blue Hour</button><button data-filter="cherry">Cherry Pop</button><button data-filter="softpink">Soft Pink</button><button data-filter="blur">Blur</button><button data-filter="oby">OBY Signature</button></div><p class="notice">Pilih filter untuk memberi nuansa berbeda pada hasil fotomu.</p><div id="adjustments"><label>Brightness<input type="range" id="Brightness" min="0" max="200" value="100" aria-label="Brightness"><output id="BrightnessValue" for="Brightness">100%</output></label><label>Contrast<input type="range" id="Contrast" min="0" max="200" value="100" aria-label="Contrast"><output id="ContrastValue" for="Contrast">100%</output></label><label>Saturation<input type="range" id="Saturation" min="0" max="200" value="100" aria-label="Saturation"><output id="SaturationValue" for="Saturation">100%</output></label><button type="button" id="resetTone">Reset adjustments</button></div></div><div class="control"><label for="caption">03 / ADD A CAPTION</label><input id="caption" maxlength="32" value="CAPTURE YOUR MOMENTS"><select id="captionFont" aria-label="Caption font"><option value="">Font · Template default</option><option value="Arial, sans-serif">Sans · Arial</option><option value="Georgia, serif">Serif · Georgia</option><option value="'Courier New', monospace">Typewriter · Courier</option><option value="cursive">Handwriting</option></select></div><div class="control"><label for="background">04 / BACKGROUND COLOR</label><input id="background" type="color" value="#f7f4ed" style="height:42px;padding:4px"><div class="session-actions" id="bgTools"><input type="file" id="bgFile" accept="image/jpeg,image/png,image/webp" hidden><button type="button" id="chooseBg">Upload background</button><img id="bgThumb" alt="Background" hidden><button type="button" id="removeBg" hidden>Remove</button></div><p class="notice" id="bgInfo" role="status">JPG, PNG, WebP · Gambar diproses di perangkatmu.</p></div><div class="control"><label for="stampMode">DATE STAMP</label><select id="stampMode"><option value="">Off</option><option value="right">Bottom right</option><option value="left">Bottom left</option></select><p class="notice">Tanggal lokal pada setiap foto.</p></div>
 <div class="control"><label>CUSTOM FRAME</label><div class="session-actions" id="frameTools"><input type="file" id="frameFile" accept="image/png" hidden><button type="button" id="chooseFrame">Upload PNG frame</button><button type="button" id="removeFrame" hidden>Remove frame</button></div><p class="notice" role="status" id="frameInfo">Gunakan PNG transparan dengan rasio yang sama seperti hasil foto.</p></div><div class="control" id="stickerControl">
 <label>05 / STICKERS & EMOJI</label>
 <div class="options" id="stickerPicker">
@@ -513,7 +551,7 @@ function restoreEdit(back){
  $('caption').value=current.caption;$('background').value=current.bg;$('gridSize').value=current.grid;$('stickerSize').value=current.size;
  document.querySelectorAll('[data-layout]').forEach(b=>b.classList.toggle('active',b.dataset.layout===layout));
  document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter===filter));
- $('gridSizeControl').classList.toggle('hidden',layout.startsWith('pack-')||['magazine','story','musicstrip'].includes(layout));
+ $('gridSizeControl').classList.toggle('hidden',(layout.startsWith('new-')&&collection[+layout.slice(4)][1]!=='G')||layout.startsWith('pack-')||['magazine','story','musicstrip'].includes(layout));
  $('layouts').dispatchEvent(new Event('historyrefresh'));
  if(changed)renderGallery(true);else draw();
  syncHistory()
@@ -1451,12 +1489,396 @@ function renderPrint(c,kind,n,bg,caption,grid,put){
  }
  g.restore()
 }
+const collection={
+ "63": [
+  "iPhone Gallery",
+  "G",
+  "edf2f9 162544 286de7"
+ ],
+ "64": [
+  "Camera Viewfinder",
+  "C",
+  "161b1e f7fff7 abed62"
+ ],
+ "65": [
+  "VHS Recording",
+  "S",
+  "19162d faf1ff ff668f"
+ ],
+ "66": [
+  "Retro Television",
+  "U",
+  "f1cb93 452924 a64725"
+ ],
+ "67": [
+  "Chat Memories",
+  "S",
+  "e1eef4 203752 2372ce"
+ ],
+ "68": [
+  "Digital Camera",
+  "U",
+  "c9d3dc 232936 b32f35"
+ ],
+ "69": [
+  "Browser Window",
+  "G",
+  "d8d4ff 332658 704ae2"
+ ],
+ "70": [
+  "CCTV Strip",
+  "S",
+  "112626 cdfbe3 76e5ae"
+ ],
+ "71": [
+  "Capybara Café",
+  "S",
+  "f4dfbe 623925 b46939"
+ ],
+ "72": [
+  "Mochi Bunny",
+  "S",
+  "ffe3ee 713755 da6991"
+ ],
+ "73": [
+  "Sleepy Cat",
+  "S",
+  "dfe2fa 453968 775bbb"
+ ],
+ "74": [
+  "Little Dinosaur",
+  "S",
+  "e2efcf 284c35 558442"
+ ],
+ "75": [
+  "Ocean Friends",
+  "S",
+  "cef2f5 144d67 288aaa"
+ ],
+ "76": [
+  "Penguin Snow",
+  "S",
+  "dceefa 253e60 537bb2"
+ ],
+ "77": [
+  "Duck Parade",
+  "S",
+  "fff2bb 624421 bf6428"
+ ],
+ "78": [
+  "Panda Bamboo",
+  "S",
+  "dfeddc 273d39 59844e"
+ ],
+ "79": [
+  "Midnight Blue",
+  "S",
+  "121f43 fff3d2 fbd284"
+ ],
+ "80": [
+  "Butterfly Dreams",
+  "S",
+  "f2e6fc 5b397b 975ac0"
+ ],
+ "81": [
+  "Golden Hour",
+  "C",
+  "ffe0b2 6e3628 b95424"
+ ],
+ "82": [
+  "Matcha Latte",
+  "C",
+  "e2eacb 304535 698350"
+ ],
+ "83": [
+  "Strawberry Milk",
+  "S",
+  "ffdde2 862c48 df465c"
+ ],
+ "84": [
+  "Pearl Frame",
+  "C",
+  "eee3d7 543831 977556"
+ ],
+ "85": [
+  "Glass Memories",
+  "C",
+  "bce3f6 18455d 408caf"
+ ],
+ "86": [
+  "Black Luxury",
+  "G",
+  "181617 f9dfac d1a464"
+ ],
+ "87": [
+  "Puzzle Pieces",
+  "G",
+  "fff2d7 233855 2368a2"
+ ],
+ "88": [
+  "Vinyl Record",
+  "U",
+  "e8b786 361e28 a73227"
+ ],
+ "89": [
+  "Playing Cards",
+  "U",
+  "184c41 fff2da f4c994"
+ ],
+ "90": [
+  "Paint Splash",
+  "U",
+  "fff6e9 182844 ce3855"
+ ],
+ "91": [
+  "Polaroid Laundry",
+  "G",
+  "cfe2ed 394c60 a34b38"
+ ],
+ "92": [
+  "Claw Machine",
+  "U",
+  "ffdfef 522658 ac3c83"
+ ],
+ "93": [
+  "Photo Calendar",
+  "P",
+  "fcf7ea 233c36 b3432e"
+ ],
+ "94": [
+  "Aquarium Memories",
+  "G",
+  "093b50 dbffff 79ddd2"
+ ],
+ "95": [
+  "Birthday Party",
+  "P",
+  "ffe2aa 772f40 c33152"
+ ],
+ "96": [
+  "Graduation Day",
+  "C",
+  "132444 fff5d7 f0c878"
+ ],
+ "97": [
+  "Best Friends Forever",
+  "G",
+  "efdbff 4c2872 97359b"
+ ],
+ "98": [
+  "Romantic Date",
+  "S",
+  "ffe9da 791d32 ba2944"
+ ],
+ "99": [
+  "Ramadan Kareem",
+  "P",
+  "073d3c ffefcf eabf71"
+ ],
+ "100": [
+  "OBY Signature",
+  "P",
+  "08112d fffaf0 ffb72f"
+ ]
+};
+function collectionPrint(c,id,n,bg,caption,grid,put){
+ const [title,form,palette]=collection[id],g=c.getContext('2d');
+ const [base,ink,a]=palette.split(' ').map(v=>'#'+v),white='#fffdf6',black='#191923',gold='#ffc457',pink='#ff8da3';
+ const strip=form==='S',gridMode=form==='G',poster=form==='P',pet=id>=71&&id<=78;
+ const W=strip?720:900,cols=gridMode?Math.min(n,+grid||Math.ceil(Math.sqrt(n)),6):poster?Math.min(n,2):1;
+ const top=pet?165:poster?216:strip?130:145,unit=gridMode?808/cols:poster?800/cols:strip?478:id===89?850:675;
+ const featured=id===100&&n>1;
+ const step=gridMode?unit*(id===91?1.26:1.08):poster?unit*.82:unit;
+ const end=top+(featured?2+Math.ceil((n-1)/2):Math.ceil(n/cols))*step,H=Math.ceil(end+(id===93?326:0)+(caption?115:65));
+ c.width=W;c.height=H;
+ const box=(x,y,w,h,f,r=0,s='',l=2)=>{g.beginPath();g.roundRect(x,y,w,h,r);if(f){g.fillStyle=f;g.fill()}if(s){g.lineWidth=l;g.strokeStyle=s;g.stroke()}};
+ const oval=(x,y,w,h,f,t=0)=>{g.beginPath();g.ellipse(x,y,w,h,t,0,Math.PI*2);g.fillStyle=f;g.fill()};
+ const dot=(x,y,r,f)=>oval(x,y,r,r,f);
+ const path=(p,f,l=0)=>{g.beginPath();for(let j=0;j<p.length;j+=2)g.lineTo(p[j],p[j+1]);if(l){g.lineJoin='round';g.lineCap='round';g.lineWidth=l;g.strokeStyle=f;g.stroke()}else{g.fillStyle=f;g.fill()}};
+ const label=(v,x,y,size=24,f=ink,font='bold ',family='Arial',max=W-112)=>{g.fillStyle=f;g.font=font+size+'px '+family;g.textAlign='center';g.textBaseline='middle';g.fillText(v,x,y,max)};
+ const at=(x,y,scale,fn,rot=0)=>{g.save();g.translate(x,y);g.scale(scale,scale);g.rotate(rot);fn();g.restore()};
+ const pic=(i,x,y,w,h,r=0)=>{g.save();g.beginPath();g.roundRect(x,y,w,h,r);g.clip();put(i,x,y,w,h);g.restore()};
+ const shine=(x,y,r,f)=>path([x,y-r,x+r*.23,y-r*.2,x+r,y,x+r*.23,y+r*.2,x,y+r,x-r*.23,y+r*.2,x-r,y,x-r*.23,y-r*.2],f);
+ const heart=(x,y,r,f)=>{dot(x-r*.44,y-r*.25,r*.56,f);dot(x+r*.44,y-r*.25,r*.56,f);path([x-r*.94,y,x+r*.94,y,x,y+r],f)};
+ const leaf=(x,y)=>{oval(x-10,y,17,7,a,.5);oval(x+10,y,17,7,a,-.5)};
+ const moon=(x,y,r)=>{dot(x,y,r,gold);dot(x+r*.35,y-r*.2,r*.85,base)};
+ const berry=(x,y)=>{heart(x,y,19,a);leaf(x,y-15);for(let j=-1;j<=1;j++)dot(x+j*9,y,2,white)};
+ const wings=(x,y)=>at(x,y,1,()=>{for(const k of [-1,1]){oval(18*k,-12,13,24,'#a979e0bb',k*.76);oval(13*k,12,11,16,'#e77dc7aa',-k*.45);dot(22*k,-16,4,white)}oval(0,0,3,16,ink)},.23);
+ function mascot(x,y,z){
+  at(x,y,z,()=>{
+   const fur=['#ca8952',white,'#eda968','#86bf6a','#ff9488',ink,'#ffcf37',white][id-71];
+   for(const k of [-1,1]){
+    if(id===71||id===78)dot(32*k,-27,14,id===71?'#8f5435':black);
+    if(id===72){oval(20*k,-39,13,30,white,.21*k);oval(20*k,-42,6,19,pink,.21*k)}
+    if(id===73)path([k*44,-4,k*39,-44,k*9,-25],fur);
+    if(id===76)oval(44*k,11,9,20,ink,-k*.45)
+   }
+   if(id===74)for(let j=-1;j<=1;j++)path([j*19-12,-27,j*19,-50+Math.abs(j)*6,j*19+12,-27],'#438044');
+   if(id===75)for(let j=-2;j<=2;j++)oval(j*18,26,10,14,fur,j*-.18);
+   oval(0,0,46,37,fur);
+   if(id===76)for(const k of [-1,1])oval(k*13,4,20,26,white);
+   if(id===71||id===74)oval(0,12,25,17,id===71?'#f3c38c':'#c3e99e');
+   if(id===73)for(let j=-1;j<=1;j++)oval(j*11,-26,3,9,'#ba693c');
+   for(const k of [-1,1]){
+    if(id===78)oval(k*20,-4,12,15,black,k*.6);
+    if(id===73){path([k*10,-3,k*18,0,k*26,-3],black,3);for(const t of [6,13])path([k*32,t,k*51,t-3],ink,2)}
+    else{dot(k*19,-4,id===78?4:5,id===78?white:black);dot(k*19-1,-6,1.6,white)}
+    oval(k*30,8,7,4,'#fa8096aa')
+   }
+   if(id===77){oval(0,9,19,9,'#fa851d');path([-12,9,12,9],'#a44713',2)}
+   else if(id===76){path([-8,4,8,4,0,13],gold);box(-37,26,74,10,'#ef5a4e',5);box(18,30,11,15,'#ef5a4e',3)}
+   else if(id===74){dot(-6,9,2,ink);dot(6,9,2,ink)}
+   else if(id===75)dot(0,9,5,ink);
+   else{oval(0,6,5,3,black);path([-7,12,-4,15,0,12,4,15,7,12],black,2)}
+  })
+ }
+ function accent(x,y){
+  if(id===71){dot(x+12,y,9,ink);dot(x+12,y,5,base);box(x-15,y-10,29,24,white,7);oval(x,y-8,13,4,ink);path([x,y-14,x-3,y-22,x+2,y-28],a,2)}
+  else if(id===72)heart(x,y,14,pink);
+  else if(id===73||id===79)moon(x,y,17);
+  else if(id===74){oval(x,y,14,19,white);dot(x+4,y-5,5,a);dot(x-5,y+6,4,a)}
+  else if(id===75||id===77){for(let j=0;j<3;j++)box(x-14+j*10,y-j*11,12,12,'',6,a)}
+  else if(id===76){for(let j=0;j<3;j++)at(x,y,1,()=>path([-16,0,16,0],a,3),j*Math.PI/3)}
+  else if(id===78)leaf(x,y);
+  else if(id===80)wings(x,y);
+  else if(id===83)berry(x,y);
+  else if(id===98)heart(x,y,18,a);
+  else shine(x,y,14,a)
+ }
+ box(0,0,W,H,bg==='#f7f4ed'?base:bg);paintBackdrop(c);
+ box(19,19,W-38,H-38,base+'e6',strip?26:14);
+ if(id===81||id===85){
+  const fade=g.createLinearGradient(0,0,W,H);fade.addColorStop(0,base);fade.addColorStop(.55,id===81?'#ff9872':'#9d9bea');fade.addColorStop(1,base);box(22,22,W-44,H-44,fade,14);
+  dot(736,163,104,id===81?'#ffed93':'#e2fffa88');dot(132,H-151,97,'#ffffff42')
+ }
+ if([79,86,99,100].includes(id)){
+  box(31,31,W-62,H-62,'',10,a,2);
+  for(let j=0;j<34;j++)shine(53+(j*79)%(W-106),47+(j*43)%(H-94),3+j%7,a)
+ }
+ if(id===63){box(38,34,824,H-68,'',57,black,9);box(361,44,178,28,black,15);label('9:41',133,60,19);box(726,53,45,15,ink,5);label('‹',92,107,43,a);label('•••',798,105,28,a)}
+ if(id===69)for(let j=0;j<16;j++)path([28,37+j*40,W-28,37+j*40],'#ffffff40',2);
+ if(pet){
+  for(let j=0;j<13;j++){const x=54+j*51;dot(x,30,10,j%2?a+'55':white)}
+  mascot(111,102,1.18);accent(W-93,99)
+ }
+ if(id===95||id===97)for(let j=0;j<14;j++){const x=j%2?W-69-j*4:69+j*4;at(x,58+(j*27)%72,1,()=>box(-4,-12,8,24,[a,pink,'#639bc2',gold][j%4],3),j)}
+ if(id===100){for(let j=0;j<3;j++)for(let k of [-1,1])path([450+k*175,82+j*8,450+k*(285-j*17),82+j*8],a,2)}
+ 
+ if(id===93||id===95||id===99||id===100){
+  if(id===93){for(let j=0;j<12;j++)box(76+j*68,22,10,44,ink,5);label('MONTHLY   /   ARCHIVE',450,94,21,a,'bold ','monospace')}
+  if(id===95){for(let j=0;j<9;j++){const x=294+j*39;box(x,82,12,32,[pink,a,'#629bd6'][j%3],3);oval(x+6,67,6,11,'#fb802a')}}
+  if(id===99){moon(450,86,37);for(let x of [101,170,730,799]){let h=x===101||x===799?110:72;path([x,32,x,h],a,2);box(x-14,h,28,41,a,8);box(x-7,h+6,14,28,white,6);dot(x,h+47,4,a)}}
+  if(id===100){label('O B Y     /     № 100',450,91,22,a,'bold ','monospace');for(let x of [116,784])shine(x,147,32,gold)}
+ }
+ if(id===96){path([68,79,137,48,206,79,137,110],a);path([94,99,137,118,180,99,180,117,137,135,94,117],gold);path([203,80,203,124],a,4);dot(203,124,6,a)}
+ if(id===82){dot(119,89,43,white);dot(119,89,35,a);for(let j=-1;j<=1;j++)for(let k of [-1,1])oval(119+k*9,87+j*12,11,5,white,-k*.55)}
+ const heading=({63:'Recents',64:'MANUAL   /   AF-S',65:'PLAY   ▶   SP',67:'Our chat',70:'CAMERA   /   LIVE',93:new Date().toLocaleString('en-US',{month:'long',year:'numeric'}),95:'Happy birthday!',96:'Class of '+new Date().getFullYear(),97:'Best friends forever',100:'Signature'})[id]||title;
+ const tech=[64,65,68,70].includes(id);
+ label(heading,W/2,poster?155:pet||id===63?101:88,poster?62:tech?34:42,ink,tech?'bold ':'italic ',tech?'monospace':'Georgia',W-(pet||id===96||id===82?310:poster?380:180));
+ if(id===64||id===65||id===70){dot(84,86,11,'#ff544b');label('REC',136,87,23);box(W-143,72,66,28,'',4,ink,3);box(W-138,77,40,18,ink);box(W-74,81,5,11,ink)}
+ if([79,80,83,98].includes(id)){accent(93,87);accent(W-93,87)}
+ for(let i=0;i<n;i++){
+  const offset=featured?1:0,index=i-offset,row=Math.floor(index/cols),count=Math.min(cols,n-offset-row*cols);
+  const x=featured&&!i?W/2:W/2+((index%cols)-(count-1)/2)*unit,y=featured&&!i?top:top+(row+offset*2)*step;
+  const num=String(i+1).padStart(2,'0');
+  if(strip){
+   const chat=id===67,dx=chat?(i%2?107:43):53,w=chat?570:614;
+   if(chat){const col=i%2?'#4f96ef':white;box(dx-11,y,w+22,435,col,32);path(i%2?[659,y+398,706,y+438,646,y+431]:[62,y+398,15,y+438,75,y+431],col)}
+   else box(dx-7,y,w+14,411,pet||id===83?white:a,pet?28:8);
+   pic(i,dx,y+7,w,397,chat||pet?21:4);
+   if(pet||[79,80,83,98].includes(id)){
+    for(let k of [-1,1])for(let j=0;j<6;j++){
+     const u=360+k*324,v=y+38+66*j;
+     if(j%2===0)at(u,v,.34,()=>accent(0,0),k*.2);
+     else if(id===73)label('z',u,v,17,a,'italic bold ','Georgia');
+     else if(id===75||id===77)box(u-6,v-6,12,12,'',6,a);
+     else shine(u,v,8,a)
+    }
+   }
+   if(id===65||id===70){
+    if(id===70)for(let k=0;k<4;k++)box(553+18*k,y+441-6*k,11,8+6*k,a,2);
+    if(id===65)for(let j=12;j<400;j+=6)box(dx,y+j,w,2,'#0b092328');
+    label((id===70?'CH '+num+'    •    ':'TRACK '+num+'     ')+'00:'+String(Math.floor(i/30)).padStart(2,'0')+':'+String(i*2%60).padStart(2,'0'),360,y+443,22,ink,'bold ','monospace')
+   }else if(chat)label(i%2?'Delivered  ✓✓':'Photo  '+num,dx+w-90,y+420,17,i%2?white:ink);
+   else{
+    for(const k of [-1,1]){path([360+k*47,y+444,360+k*236,y+444],a,2);shine(360+k*259,y+444,8,a)}
+    if(pet&&i%2)mascot(360,y+444,.48);else accent(360,y+444);
+    if(pet)for(const k of [-1,1])at(360+k*160,y+444,.52,()=>{dot(0,0,31,base);accent(0,0)})
+    if(id===83)for(let j=0;j<18;j++)dot(71+j*34,y+408,9,white)
+   }
+  }else if(gridMode){
+   at(x-unit/2,y,unit/400,()=>{
+    if(id===63){pic(i,5,4,390,370,13);label('♡',353,399,39,a);label('IMG · '+num,69,399,21,ink,'bold ','monospace')}
+    if(id===69){box(7,5,386,410,white,17,ink,4);box(10,9,380,48,'#edeaff',14);for(let j=0;j<3;j++)dot(34+j*22,32,7,[pink,gold,'#55b08b'][j]);label('photo_'+num+'.jpg',233,33,21,ink,'','monospace');pic(i,17,61,366,343,10)}
+    if(id===86){box(9,9,382,406,'',0,a,3);box(18,18,364,388,'',0,a,1);pic(i,29,30,342,362);for(let u of [18,382])for(let v of [18,406])shine(u,v,15,a)}
+    if(id===87){const tone=['#83cbd8','#ff9a7b','#f4c644','#b6a3ef'][i%4];box(4,27,392,396,tone,18);pic(i,25,49,350,353,16);
+     for(let [u,v,f] of [[200,28,tone],[395,224,tone],[5,224,base],[200,422,base]])dot(u,v,29,f)}
+    if(id===91){path([0,6,200,31,400,6],ink,4);at(200,242,1,()=>{box(-174,-193,357,431,'#182c4320');box(-179,-198,357,431,white);pic(i,-164,-183,328,348);label('memory   '+num,0,198,27,ink,'italic ','Georgia')},i%2 ? .043:-.043);for(let u of [113,287]){box(u,6,26,74,'#c18c59',5);box(u,30,26,8,ink)}}
+    if(id===94){box(6,8,388,406,'#147087',38,'#8ae1d1',5);pic(i,18,21,364,322,29);
+     for(let j=0;j<6;j++){oval(56+54*j,385,9,28,j%2?'#74bd87':'#399f88',j%2 ? .42:-.32);dot(48+54*j,402,9,'#ecc394')}
+     oval(201,363,32,16,gold);path([177,363,153,347,153,379],gold);dot(218,361,4,black);for(let j=0;j<3;j++)box(248+j*20,357-j*13,13,13,'',7,white)}
+    if(id===97){box(10,8,380,398,white,30);pic(i,21,18,358,324,22);path([27,374,373,374],ink,3);for(let j=0;j<11;j++){let u=40+j*32;dot(u,374,15,[pink,gold,'#a3dedc'][j%3]);label('BESTFRIENDS'[j],u,375,19,ink)}}
+   })
+  }else if(poster){
+   const pw=featured&&!i?800:unit;
+   at(x-pw/2,y,pw/400,()=>{
+    if(id===99){g.save();g.beginPath();g.moveTo(16,312);g.lineTo(16,128);g.quadraticCurveTo(16,58,200,10);g.quadraticCurveTo(384,58,384,128);g.lineTo(384,312);g.closePath();g.strokeStyle=a;g.lineWidth=6;g.stroke();g.clip();put(i,16,10,368,302);g.restore()}
+    else if(id===100){box(7,7,386,313,'',1,a,1.5);pic(i,13,13,374,301);path([7,75,7,7,75,7],gold,6);path([393,252,393,320,325,320],gold,6);shine(392,9,11,white)}
+    else{box(5,6,390,316,white,9);pic(i,12,13,376,302,6);
+     if(id===95)for(let j=0;j<8;j++)at(25+j*50,9,1,()=>box(-3,-7,6,17,[pink,a,'#679ddf'][j%3]),j)}
+   })
+  }else at(0,y,1,()=>{
+   if(id===64){
+    pic(i,57,8,786,584);for(const u of [80,820])for(const v of [33,567])path([u+(u===80?58:-58),v,u,v,u,v+(v===33?58:-58)],white,5);
+    label('F2.8       1/250       ISO 400       RAW '+num,450,631,26,a,'bold ','monospace')
+   }
+   if(id===66){box(42,10,816,586,'#80462c',56,ink,8);for(let j=0;j<16;j++)box(69,39+j*35,761,3,'#a7633f');box(67,35,621,532,ink,78);pic(i,85,55,585,492,75);
+    for(const v of [135,272]){dot(771,v,57,ink);dot(771,v,45,'#e2a967');path([751,v+23,792,v-23],ink,7)}
+    for(let j=0;j<11;j++)box(721,373+j*15,97,7,ink,4);for(const u of [185,715])path([u,598,u-19,636],ink,20)}
+   if(id===68){box(54,4,168,48,ink,10);box(34,31,832,582,'#a0abb8',38,ink,6);box(46,42,807,557,'#f3f4ef',34);box(65,70,622,505,black,17);pic(i,81,86,590,473);
+    dot(769,132,38,ink);dot(769,132,25,a);dot(770,325,75,'#a1adb9');dot(770,325,51,white);label('OK',770,325,26);label('MENU',770,484,23);label('DSC  /  '+num,450,642,21,ink,'bold ','monospace')}
+   if(id===88){dot(556,319,291,black);for(let j=0;j<24;j++)box(282+j*6,45+j*6,548-j*12,548-j*12,'',300,'#ffffff28');dot(556,319,113,a);dot(556,319,13,white);
+    box(47,39,496,565,ink);pic(i,60,52,470,468);label('SIDE  A    /    TRACK  '+num,295,562,22,white,'bold ','monospace')}
+   if(id===89){box(117,7,666,817,white,44);box(131,22,638,787,'',37,'#bc3444',3);pic(i,202,87,496,655,32);
+    for(let j=0;j<2;j++)at(j?735:165,j?753:77,1,()=>{label('A',0,0,47,'#bc3444','bold ','Georgia');heart(0,46,21,'#bc3444')},j*Math.PI)}
+   if(id===90){for(let j=0;j<48;j++){let t=j*2.4;oval(450+Math.cos(t)*366,316+Math.sin(t)*263,14+j%23,12+j%33,[a,gold,'#519aba','#ec8253'][j%4],t);dot(450+Math.cos(t)*408,316+Math.sin(t)*294,4+j%8,ink)}
+    at(450,320,1,()=>{box(-358,-252,716,504,white);pic(i,-344,-238,688,476)},-.045)}
+   if(id===92){box(73,5,754,645,pink,35,ink,6);box(96,27,708,502,'#cee9fc',20,ink,5);pic(i,114,77,672,408,18);
+    path([450,27,450,61],ink,10);path([410,92,417,65,450,55,483,65,490,92],ink,9);
+    for(let j=0;j<14;j++)dot(132+j*49,490+j%2*16,24,[a,gold,white,pink][j%4]);
+    box(151,556,318,63,ink,12);label('PRIZE   '+num,310,588,26,white);dot(716,587,34,ink);dot(716,584,26,gold);box(579,571,8,44,ink);dot(583,563,22,a)}
+   if([81,82,84,85,96].includes(id)){
+    box(51,6,798,635,id===85?'#ffffff62':white,23,id===96?a:white,4);
+    pic(i,80,34,740,521,id===85?24:2);
+    label(({81:'last light',82:'matcha   /   house blend',84:'la perle',85:'reflections',96:'the next chapter'})[id]+'     '+num,450,597,29,id===96?black:ink,'italic ','Georgia');
+    if(id===84){for(let j=0;j<2;j++)for(let k=0;k<31;k++){const u=85+24*k,v=j?554:34;dot(u,v,12,'#c7ae96');dot(u-1,v-2,10,'#f6efe3');dot(u-4,v-5,4,white)}}
+    if(id===85){shine(787,64,37,white);shine(748,92,13,white)}
+    if(id===96)for(let u of [106,794])shine(u,597,20,a)
+   }
+  })
+ }
+ if(id===93){
+  const d=new Date(),year=d.getFullYear(),m=d.getMonth(),start=new Date(year,m,1).getDay();
+  'SUN MON TUE WED THU FRI SAT'.split(' ').forEach((v,j)=>label(v,126+108*j,end+24,19,a));
+  for(let k=1;k<=new Date(year,m+1,0).getDate();k++){
+   const t=start+k-1,x=126+108*(t%7),y=end+71+Math.floor(t/7)*45;
+   if(k===d.getDate())dot(x,y,22,a);label(k,x,y,25,k===d.getDate()?white:ink,'','Arial')
+  }
+ }
+ if(caption){g.textAlign='center';g.textBaseline='middle';g.font=captionStyle('italic 34px Georgia');g.fillStyle=ink;g.fillText(caption,W/2,H-75,W-136)}
+}
 function draw(mode){
  const before=mode==='before'&&photos.length>0;
  $('beforePhoto').setAttribute('aria-pressed',String(before));
  $('afterPhoto').setAttribute('aria-pressed',String(!before));
  $('beforePhoto').disabled=$('afterPhoto').disabled=!photos.length;
  let c=(exportTarget||$('result')),ctx=c.getContext('2d'),bg=$('background').value,caption=$('caption').value.trim(),n=photos.length,ink=readableText(bg);const photoFor=(index)=>{let im=images[index];if(!im&&photos[index]){im=new Image();images[index]=im;im.onload=()=>draw();im.onerror=()=>say('Ada foto yang gagal dimuat. Coba unggah ulang foto tersebut.');im.src=photos[index]}if(im&&!im.complete){im.addEventListener('load',()=>draw(),{once:true});return null}return im&&im.naturalWidth>0?im:null};if(!n){c.width=900;c.height=1200;ctx.fillStyle=bg;ctx.fillRect(0,0,c.width,c.height);paintBackdrop(c);ctx.fillStyle=ink;ctx.textAlign='center';ctx.font='28px Georgia';ctx.fillText('Your photos will appear here',450,600);drawStickers(ctx,c);return}
+if(layout.startsWith('new-')){
+ const shots=photos.map((_,i)=>photoFor(i));
+ if(shots.some(im=>!im))return;
+ collectionPrint(c,+layout.slice(4),n,bg,caption,$('gridSize').value,(i,x,y,w,h)=>crop(shots[i],x,y,w,h));
+ drawStickers(ctx,c);return
+}
 // Original music-player-themed strip; controls are decorative in the exported photo.
 if(layout.startsWith('pack-')){
  const shots=photos.map((_,i)=>photoFor(i));
@@ -1695,7 +2117,7 @@ $('photoUpload').onchange=async e=>{
  })));
  const valid=added.filter(Boolean);if(valid.length){photos.push(...valid);renderGallery()}
  say(valid.length===files.length?'Foto berhasil ditambahkan dari perangkat.':'Ada foto yang tidak dapat dibaca.')
-};$('start').onclick=start;$('stop').onclick=stop;$('switch').onclick=()=>{facing=facing==='user'?'environment':'user';start()};$('capture').onclick=take;$('clear').onclick=()=>{if(confirm('Hapus semua foto dari sesi ini?')){photos=[];renderGallery()}};$('toEditor').onclick=()=>{document.getElementById('editor').scrollIntoView({behavior:'smooth'});draw()};$('layouts').onclick=e=>{let b=e.target.closest('[data-layout]');if(!b)return;document.querySelectorAll('[data-layout]').forEach(x=>x.classList.toggle('active',x===b));layout=b.dataset.layout;$('gridSizeControl').classList.toggle('hidden',layout.startsWith('pack-')||['magazine','story','musicstrip'].includes(layout));draw()};$('gridSize').onchange=draw;$('filters').onclick=e=>{let b=e.target.closest('[data-filter]');if(!b)return;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));filter=b.dataset.filter;syncLive();draw()};$('caption').oninput=draw;$('background').oninput=draw;
+};$('start').onclick=start;$('stop').onclick=stop;$('switch').onclick=()=>{facing=facing==='user'?'environment':'user';start()};$('capture').onclick=take;$('clear').onclick=()=>{if(confirm('Hapus semua foto dari sesi ini?')){photos=[];renderGallery()}};$('toEditor').onclick=()=>{document.getElementById('editor').scrollIntoView({behavior:'smooth'});draw()};$('layouts').onclick=e=>{let b=e.target.closest('[data-layout]');if(!b)return;document.querySelectorAll('[data-layout]').forEach(x=>x.classList.toggle('active',x===b));layout=b.dataset.layout;$('gridSizeControl').classList.toggle('hidden',(layout.startsWith('new-')&&collection[+layout.slice(4)][1]!=='G')||layout.startsWith('pack-')||['magazine','story','musicstrip'].includes(layout));draw()};$('gridSize').onchange=draw;$('filters').onclick=e=>{let b=e.target.closest('[data-filter]');if(!b)return;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));filter=b.dataset.filter;syncLive();draw()};$('caption').oninput=draw;$('background').oninput=draw;
 function addSticker(text){if(!text)return;const c=$('result');stickers.push({text,x:c.width/2+(stickers.length%4-1.5)*55,y:c.height/2+(stickers.length%3-1)*55,size:+$('stickerSize').value,rotation:0});selectedSticker=stickers.length-1;draw()}
 $('stickerPicker').onclick=e=>{const b=e.target.closest('[data-sticker]');if(b)addSticker(b.dataset.sticker)};
 $('addCustomSticker').onclick=()=>{const v=$('customSticker').value.trim();if(v){addSticker(v);$('customSticker').value=''}};
@@ -1760,6 +2182,31 @@ $('liveFilter').onchange=()=>{
 syncLive();
 $('download').onclick=()=>savePhoto(false);
 $('sharePhoto').onclick=()=>savePhoto(true);
+// Render the same layouts for both thumbnail sizes using the existing sample photos.
+function previewCollection(){
+ const sheet=new Image();
+ function render(){
+  const ids=Object.keys(collection);
+  function next(){
+   const id=+ids.shift(),type=collection[id][1];
+   try{
+    const canvas=document.createElement('canvas'),g=canvas.getContext('2d');
+    const target={getContext:()=>g,set height(h){this.h=h;canvas.width=240;canvas.height=Math.round(h*240/this.width);g.scale(240/this.width,240/this.width)},get height(){return this.h}};
+    const count=type==='G'?4:type==='S'?2:id===100?3:1;
+    collectionPrint(target,id,count,'#f7f4ed','','2',(i,x,y,w,h)=>{
+     const scale=Math.min(360/w,240/h),sw=w*scale,sh=h*scale;
+     if(sheet.naturalWidth)g.drawImage(sheet,(i%2)*360+(360-sw)/2,Math.floor(i/2)*240+(240-sh)/2,sw,sh,x,y,w,h);
+     else{g.fillStyle=['#ddb594','#8dadb9','#c79caa','#abc9ae'][i];g.fillRect(x,y,w,h)}
+    });
+    const url=canvas.toDataURL('image/webp',.89);
+    document.querySelectorAll('.sample-'+id).forEach(t=>{t.style.background='url("'+url+'") center / contain no-repeat'})
+   }finally{if(ids.length)setTimeout(next,0)}
+  }
+  next()
+ }
+ sheet.onload=sheet.onerror=render;sheet.src='./oby-booth-poses.webp'
+}
+window.addEventListener('DOMContentLoaded',previewCollection,{once:true});
 window.addEventListener('pagehide',stopTracks);$('liveFrame').classList.add('hidden');renderGallery();
 })();
 </script>
@@ -1797,10 +2244,11 @@ window.addEventListener('pagehide',stopTracks);$('liveFrame').classList.add('hid
   const id=button.dataset.layout,name=button.textContent.trim(),title=id==='strip'?'Korean Booth Strip':name;
   let card=old.get(title);
   if(!card){
-   card=el('article','template');card.append(el('div','preview'),el('h3','',name),el('p','',charCopy[i-1]||''));
+   card=el('article','template');card.append(el('div','preview'),el('h3','',name),el('p','',button.dataset.copy||charCopy[i-1]||''));
    group.append(card)
   }
   const thumb=el('span','frame-thumb');thumb.setAttribute('aria-hidden','true');
+  if(button.dataset.form){thumb.classList.add('sample-'+id.slice(4));thumb.style.background='none'}
   thumb.style.setProperty('--tx',(i%8)*100/7+'%');thumb.style.setProperty('--ty',Math.floor(i/8)*100/7+'%');
   card.querySelector('.preview').replaceChildren(thumb);
   const wrap=el('div','frame-option');button.before(wrap);wrap.append(button);button.prepend(thumb.cloneNode());
@@ -1816,6 +2264,7 @@ window.addEventListener('pagehide',stopTracks);$('liveFrame').classList.add('hid
    });return heart
   });
   const tags=Object.keys(groups).filter(k=>groups[k].split(' ').includes(id)||(k==='Strip'&&id.startsWith('pack-')));
+  if(button.dataset.form){tags.push(button.dataset.category);if(button.dataset.form==='S')tags.push('Strip')}
   const matches=k=>k==='All'||(k==='Favorites'?saved.has(id):tags.includes(k));
   return {id,name,button,wrap,card,hearts,matches,terms:(name+' '+title+' '+tags.join(' ')).toLowerCase()}
  });
