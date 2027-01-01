@@ -281,6 +281,11 @@ html.dark{color-scheme:dark;--paper:#1b1b1e;--ink:#f7efe6;--muted:#c4bab1;--line
 .virtual-row select{flex:1;width:0}.virtual-upload{cursor:pointer;white-space:nowrap}
 .virtual-note{display:block;font:400 12px/1.45 var(--sans);opacity:.82}
 #saveCutout[hidden],#virtualLive[hidden],#cameraPanel.expanded .virtual-box{display:none}
+</style><style>
+#peopleTool{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
+#peopleList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#peopleList button{margin-top:8px;border-radius:9px;padding:5px 5px 9px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;font:600 12px var(--sans)}
+#peopleList canvas{display:block;max-width:100%;width:100%;height:100px;object-fit:contain;border-radius:5px;margin:0 auto 8px;background:repeating-conic-gradient(#fff 0 25%,#e5e3df 0 50%) 0 0/16px 16px}
 </style></head>
 <body>
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -331,7 +336,7 @@ html.dark{color-scheme:dark;--paper:#1b1b1e;--ink:#f7efe6;--muted:#c4bab1;--line
 <button data-layout="new-97" data-form="G" data-category="Creative" data-copy="Friendship bracelets and photo tiles">Best Friends Forever</button>
 <button data-layout="new-98" data-form="S" data-category="Aesthetic" data-copy="Red hearts on a cream ribbon">Romantic Date</button>
 <button data-layout="new-99" data-form="P" data-category="Aesthetic" data-copy="Crescent moon and hanging lanterns">Ramadan Kareem</button>
-<button data-layout="new-100" data-form="S" data-category="Creative" data-copy="Jejak Nusantara · Indonesia">OBY Signature</button></div></div><div class="control hidden" id="gridSizeControl"><label for="gridSize">GRID SIZE / JUMLAH KOLOM</label><select id="gridSize"><option value="auto">Auto — menyesuaikan jumlah foto</option><option value="2">2 × 2</option><option value="3" selected>3 × 3</option><option value="4">4 × 4</option><option value="5">5 × 5</option><option value="6">6 × 6</option></select><p class="notice">Jika foto melebihi satu grid, baris tambahan akan dibuat otomatis.</p></div><div id="positionBox" hidden><label for="photoPick">Position</label><select id="photoPick" aria-label="Photo position"></select><label>Zoom<input type="range" id="pos0" min="100" max="300" value="100" aria-label="Zoom"><output id="out0"></output></label><label>Horizontal<input type="range" id="pos1" min="-100" max="100" value="0" aria-label="Horizontal"><output id="out1"></output></label><label>Vertical<input type="range" id="pos2" min="-100" max="100" value="0" aria-label="Vertical"><output id="out2"></output></label><div class="session-actions"><button type="button" id="resetPos">Reset position</button></div><p class="notice">Perbesar foto untuk menggeser ke semua arah.</p></div><div class="control"><label>02 / PHOTO FILTER</label><div class="options" id="filters"><button class="active" data-filter="normal">Original</button><button data-filter="mono">B&W</button><button data-filter="warm">Warm</button><button data-filter="vintage">Vintage</button><button data-filter="soft">Soft Glow</button><button data-filter="golden">Golden Hour</button><button data-filter="fade">Faded</button><button data-filter="cinematic">Cinematic</button><button data-filter="rose">Rose</button><button data-filter="cool">Cool</button><button data-filter="vivid">Vivid</button><button data-filter="matte">Matte</button><button data-filter="latte">Latte</button><button data-filter="flash">Digital Flash</button><button data-filter="disposable">Disposable Cam</button><button data-filter="film90">90s Film</button><button data-filter="dreamy">Dreamy</button><button data-filter="peach">Peachy</button><button data-filter="bluehour">Blue Hour</button><button data-filter="cherry">Cherry Pop</button><button data-filter="softpink">Soft Pink</button><button data-filter="blur">Blur</button><button data-filter="oby">OBY Signature</button></div><p class="notice">Pilih filter untuk memberi nuansa berbeda pada hasil fotomu.</p><div id="adjustments"><label>Brightness<input type="range" id="Brightness" min="0" max="200" value="100" aria-label="Brightness"><output id="BrightnessValue" for="Brightness">100%</output></label><label>Contrast<input type="range" id="Contrast" min="0" max="200" value="100" aria-label="Contrast"><output id="ContrastValue" for="Contrast">100%</output></label><label>Saturation<input type="range" id="Saturation" min="0" max="200" value="100" aria-label="Saturation"><output id="SaturationValue" for="Saturation">100%</output></label><button type="button" id="resetTone">Reset adjustments</button></div></div><div class="control"><label for="caption">03 / ADD A CAPTION</label><input id="caption" maxlength="32" value="CAPTURE YOUR MOMENTS"><select id="captionFont" aria-label="Caption font"><option value="">Font · Template default</option><option value="Arial, sans-serif">Sans · Arial</option><option value="Georgia, serif">Serif · Georgia</option><option value="'Courier New', monospace">Typewriter · Courier</option><option value="cursive">Handwriting</option></select></div><div class="control"><div class="virtual-box"><label for="virtualEditor">VIRTUAL BACKGROUND</label><div class="virtual-row"><select class="virtual-choice" id="virtualEditor"><option value="">Original</option><option value="blur">Blur</option><option value="0">Bali Beach</option><option value="1">Mountains</option><option value="2">Photo Studio</option><option value="3">Cozy Room</option><option value="clear">Transparent</option><option value="custom" hidden>My background</option></select><button type="button" class="virtual-upload">Upload +</button></div><small role="status" class="virtual-note">Untuk semua foto · AI dimuat saat efek dipilih.</small></div><div class="session-actions"><button type="button" hidden id="saveCutout">Download transparent PNG</button></div></div><div class="control"><label for="background">04 / BACKGROUND COLOR</label><input id="background" type="color" value="#f7f4ed" style="height:42px;padding:4px"><div class="session-actions" id="bgTools"><input type="file" id="bgFile" accept="image/jpeg,image/png,image/webp" hidden><button type="button" id="chooseBg">Upload background</button><img id="bgThumb" alt="Background" hidden><button type="button" id="removeBg" hidden>Remove</button></div><p class="notice" id="bgInfo" role="status">JPG, PNG, WebP · Gambar diproses di perangkatmu.</p></div><div class="control"><label for="stampMode">DATE STAMP</label><select id="stampMode"><option value="">Off</option><option value="right">Bottom right</option><option value="left">Bottom left</option></select><p class="notice">Tanggal lokal pada setiap foto.</p></div>
+<button data-layout="new-100" data-form="S" data-category="Creative" data-copy="Jejak Nusantara · Indonesia">OBY Signature</button></div></div><div class="control hidden" id="gridSizeControl"><label for="gridSize">GRID SIZE / JUMLAH KOLOM</label><select id="gridSize"><option value="auto">Auto — menyesuaikan jumlah foto</option><option value="2">2 × 2</option><option value="3" selected>3 × 3</option><option value="4">4 × 4</option><option value="5">5 × 5</option><option value="6">6 × 6</option></select><p class="notice">Jika foto melebihi satu grid, baris tambahan akan dibuat otomatis.</p></div><div id="positionBox" hidden><label for="photoPick">Position</label><select id="photoPick" aria-label="Photo position"></select><label>Zoom<input type="range" id="pos0" min="100" max="300" value="100" aria-label="Zoom"><output id="out0"></output></label><label>Horizontal<input type="range" id="pos1" min="-100" max="100" value="0" aria-label="Horizontal"><output id="out1"></output></label><label>Vertical<input type="range" id="pos2" min="-100" max="100" value="0" aria-label="Vertical"><output id="out2"></output></label><div class="session-actions"><button type="button" id="resetPos">Reset position</button></div><p class="notice">Perbesar foto untuk menggeser ke semua arah.</p></div><div class="control"><label>02 / PHOTO FILTER</label><div class="options" id="filters"><button class="active" data-filter="normal">Original</button><button data-filter="mono">B&W</button><button data-filter="warm">Warm</button><button data-filter="vintage">Vintage</button><button data-filter="soft">Soft Glow</button><button data-filter="golden">Golden Hour</button><button data-filter="fade">Faded</button><button data-filter="cinematic">Cinematic</button><button data-filter="rose">Rose</button><button data-filter="cool">Cool</button><button data-filter="vivid">Vivid</button><button data-filter="matte">Matte</button><button data-filter="latte">Latte</button><button data-filter="flash">Digital Flash</button><button data-filter="disposable">Disposable Cam</button><button data-filter="film90">90s Film</button><button data-filter="dreamy">Dreamy</button><button data-filter="peach">Peachy</button><button data-filter="bluehour">Blue Hour</button><button data-filter="cherry">Cherry Pop</button><button data-filter="softpink">Soft Pink</button><button data-filter="blur">Blur</button><button data-filter="oby">OBY Signature</button></div><p class="notice">Pilih filter untuk memberi nuansa berbeda pada hasil fotomu.</p><div id="adjustments"><label>Brightness<input type="range" id="Brightness" min="0" max="200" value="100" aria-label="Brightness"><output id="BrightnessValue" for="Brightness">100%</output></label><label>Contrast<input type="range" id="Contrast" min="0" max="200" value="100" aria-label="Contrast"><output id="ContrastValue" for="Contrast">100%</output></label><label>Saturation<input type="range" id="Saturation" min="0" max="200" value="100" aria-label="Saturation"><output id="SaturationValue" for="Saturation">100%</output></label><button type="button" id="resetTone">Reset adjustments</button></div></div><div class="control"><label for="caption">03 / ADD A CAPTION</label><input id="caption" maxlength="32" value="CAPTURE YOUR MOMENTS"><select id="captionFont" aria-label="Caption font"><option value="">Font · Template default</option><option value="Arial, sans-serif">Sans · Arial</option><option value="Georgia, serif">Serif · Georgia</option><option value="'Courier New', monospace">Typewriter · Courier</option><option value="cursive">Handwriting</option></select></div><div class="control"><div class="virtual-box"><label for="virtualEditor">VIRTUAL BACKGROUND</label><div class="virtual-row"><select class="virtual-choice" id="virtualEditor"><option value="">Original</option><option value="blur">Blur</option><option value="0">Bali Beach</option><option value="1">Mountains</option><option value="2">Photo Studio</option><option value="3">Cozy Room</option><option value="clear">Transparent</option><option value="custom" hidden>My background</option></select><button type="button" class="virtual-upload">Upload +</button></div><small role="status" class="virtual-note">Untuk semua foto · AI dimuat saat efek dipilih.</small></div><div class="session-actions"><button type="button" hidden id="saveCutout">Download transparent PNG</button></div><div id="peopleTool" hidden><div class="session-actions"><button type="button" id="peopleRun">Pisahkan orang · BodyPix</button></div><small class="virtual-note" id="peopleNote" role="status"></small><div id="peopleList"></div></div></div><div class="control"><label for="background">04 / BACKGROUND COLOR</label><input id="background" type="color" value="#f7f4ed" style="height:42px;padding:4px"><div class="session-actions" id="bgTools"><input type="file" id="bgFile" accept="image/jpeg,image/png,image/webp" hidden><button type="button" id="chooseBg">Upload background</button><img id="bgThumb" alt="Background" hidden><button type="button" id="removeBg" hidden>Remove</button></div><p class="notice" id="bgInfo" role="status">JPG, PNG, WebP · Gambar diproses di perangkatmu.</p></div><div class="control"><label for="stampMode">DATE STAMP</label><select id="stampMode"><option value="">Off</option><option value="right">Bottom right</option><option value="left">Bottom left</option></select><p class="notice">Tanggal lokal pada setiap foto.</p></div>
 <div class="control"><label>CUSTOM FRAME</label><div class="session-actions" id="frameTools"><input type="file" id="frameFile" accept="image/png" hidden><button type="button" id="chooseFrame">Upload PNG frame</button><button type="button" id="removeFrame" hidden>Remove frame</button></div><p class="notice" role="status" id="frameInfo">Gunakan PNG transparan dengan rasio yang sama seperti hasil foto.</p></div><div class="control" id="stickerControl">
 <label>05 / STICKERS & EMOJI</label>
 <div class="options" id="stickerPicker">
@@ -497,6 +502,71 @@ const virtual=(()=>{
   restore(value,pic){fileVersion++;mode=value;custom=pic;sync()},
   source:im=>outputs.get(im)||im}
 })();
+// Individual cutouts use the original shot, independently of the live effect.
+const peopleTool=(()=>{
+ const panel=$('peopleTool'),run=$('peopleRun'),note=$('peopleNote'),list=$('peopleList');
+ let pending,version=0;
+ function reset(){
+  version++;panel.hidden=!photos.length;list.replaceChildren();
+  note.textContent='Pilih foto di Position. Unduh setiap orang sebagai PNG transparan.'
+ }
+ $('photoPick').addEventListener('change',reset);
+ function script(src){
+  return new Promise((resolve,reject)=>{
+   const el=document.createElement('script');el.onload=resolve;el.onerror=reject;el.src=src;document.head.append(el)
+  })
+ }
+ function network(){
+  if(!pending)pending=(async()=>{
+   const cdn='https://cdn.jsdelivr.net/npm/';
+   if(!window.tf)await script(cdn+'@tensorflow/tfjs@4.22.0/dist/tf.min.js');
+   if(!window.bodyPix)await script(cdn+'@tensorflow-models/body-pix@2.2.0/dist/body-pix.min.js');
+   return window.bodyPix.load({architecture:'MobileNetV1',multiplier:.75,outputStride:16,quantBytes:4})
+  })().catch(e=>{pending=null;throw e});
+  return pending
+ }
+ function canvas(w,h){
+  const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c
+ }
+ function cut(im,item,max){
+  const {width:w,height:h,data}=item,mask=canvas(w,h),g=mask.getContext('2d'),alpha=g.createImageData(w,h);
+  for(let i=0;i<data.length;i++)alpha.data[4*i+3]=data[i]*255;
+  g.putImageData(alpha,0,0);
+  const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight));
+  const c=canvas(im.naturalWidth*k,im.naturalHeight*k),ctx=c.getContext('2d');
+  ctx.drawImage(im,0,0,c.width,c.height);ctx.globalCompositeOperation='destination-in';
+  ctx.filter='blur('+Math.max(.45,c.width/w*.75)+'px)';ctx.drawImage(mask,0,0,c.width,c.height);return c
+ }
+ run.onclick=async()=>{
+  const index=+$('photoPick').value,im=images[index];
+  if(!im||run.disabled)return;
+  const id=++version;run.disabled=true;list.replaceChildren();
+  note.textContent='Memuat BodyPix untuk foto '+(index+1)+'…';
+  try{
+   await im.decode();const net=await network();if(id!==version)return;
+   note.textContent='Memisahkan orang di foto '+(index+1)+'…';
+   const ratio=Math.min(1.3,480/Math.max(im.naturalWidth,im.naturalHeight));
+   const input=canvas(im.naturalWidth*ratio,im.naturalHeight*ratio);
+   input.getContext('2d').drawImage(im,0,0,input.width,input.height);
+   const people=await net.segmentMultiPerson(input,{internalResolution:'full',scoreThreshold:.18,segmentationThreshold:.55,maxDetections:6});
+   if(id!==version)return;
+   const result=people.filter(p=>p.data.reduce((n,x)=>n+x,0)>p.data.length*.004);
+   result.sort((a,b)=>a.pose.keypoints[0].position.x-b.pose.keypoints[0].position.x);
+   result.forEach((p,i)=>{
+    const btn=document.createElement('button');btn.type='button';
+    btn.append(cut(im,p,240),'Orang '+(i+1)+' · PNG ↓');
+    btn.onclick=()=>cut(im,p,2400).toBlob(blob=>{
+     if(!blob){note.textContent='PNG gagal dibuat. Coba foto lebih kecil.';return}
+     const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='oby-foto-'+(index+1)+'-orang-'+(i+1)+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+    });
+    list.append(btn)
+   });
+   note.textContent=result.length?'Foto '+(index+1)+' · '+result.length+' orang terdeteksi. Ketuk hasil untuk mengunduh PNG.':'Orang belum terdeteksi. Coba foto yang lebih terang dengan wajah terlihat jelas.'
+  }catch(e){if(id===version)note.textContent='BodyPix belum bisa memproses foto. Cek koneksi atau coba foto lain. Foto asli tetap tersedia.'}
+  finally{run.disabled=false}
+ };
+ return {reset}
+})();
 function showTheme(){
  const dark=document.documentElement.classList.contains('dark');
  $('themeToggle').setAttribute('aria-pressed',String(dark));
@@ -606,7 +676,7 @@ function positionMenu(){
  const pick=$('photoPick'),index=Math.min(+pick.value||0,photos.length-1);
  pick.innerHTML='';$('positionBox').hidden=!photos.length;
  photos.forEach((_,i)=>{const opt=document.createElement('option');opt.textContent='Photo '+(i+1);opt.value=i;pick.append(opt)});
- if(index>=0)pick.value=index;showPosition()
+ if(index>=0)pick.value=index;showPosition();peopleTool.reset()
 }
 $('photoPick').onchange=showPosition;
 for(let j=0;j<3;j++)$('pos'+j).oninput=()=>{
