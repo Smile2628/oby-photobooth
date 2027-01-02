@@ -286,6 +286,58 @@ html.dark{color-scheme:dark;--paper:#1b1b1e;--ink:#f7efe6;--muted:#c4bab1;--line
 #peopleList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #peopleList button{margin-top:8px;border-radius:9px;padding:5px 5px 9px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;font:600 12px var(--sans)}
 #peopleList canvas{display:block;max-width:100%;width:100%;height:100px;object-fit:contain;border-radius:5px;margin:0 auto 8px;background:repeating-conic-gradient(#fff 0 25%,#e5e3df 0 50%) 0 0/16px 16px}
+</style><style>
+/* Photobooth motion: keep the page usable without animation. */
+.booth-band{display:flex;align-items:center;gap:18px;padding:15px 7%;border-block:1px solid var(--line);color:var(--ink);background:var(--paper)}
+.booth-band strong{white-space:nowrap;font:600 13px var(--sans);border-right:1px solid var(--line);padding-right:18px}
+#frameCount{display:inline-block;font:italic 24px Georgia;vertical-align:middle;margin-right:4px;font-variant-numeric:tabular-nums}
+.booth-window{min-width:0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.booth-roll{display:flex;width:max-content;color:var(--muted);font:italic 19px Georgia;animation:boothFlow 50s linear infinite}
+.booth-roll span{display:flex;align-items:center}
+.booth-roll i{display:inline-flex;align-items:center;white-space:nowrap}
+.booth-roll i:after{content:'✦';margin:0 26px;color:var(--rose);font-size:12px}
+.booth-band button{background:none;color:inherit;cursor:pointer;border:1px solid var(--line);border-radius:50%;height:34px;flex:0 0 34px}
+.booth-window:hover .booth-roll,.booth-band.paused .booth-roll,.booth-band.offscreen .booth-roll{animation-play-state:paused}
+@keyframes boothFlow{to{transform:translateX(-50%)}}
+#how{border:0;display:grid;grid-template-columns:1fr 1.15fr;align-items:start;gap:7%}
+#how .heading{text-align:left;position:sticky;top:20vh;margin:0}
+#how .steps{display:grid;grid-template-columns:1fr;gap:clamp(24px,6vh,70px);padding-bottom:35px}
+#how .step{position:sticky;top:16vh;min-height:200px;padding:20px 30px 26px;border:1px solid var(--line);border-radius:18px;background:#f2ebe1;box-shadow:0 12px 32px #3c27160b}
+#how .step:nth-child(2){top:calc(16vh + 35px);background:#f2dfd7}
+#how .step:nth-child(3){top:calc(16vh + 70px);background:#e2e7dc}
+.dark #how .step{background:#302b2a}.dark #how .step:nth-child(2){background:#442f31}.dark #how .step:nth-child(3){background:#293631}
+#how .step:before{content:attr(data-step);display:block;letter-spacing:.16em;color:var(--ink);font:600 11px var(--sans);margin-bottom:18px}
+#how .step h3{font-size:30px;margin:0 0 10px}
+#how .step p{margin:0}
+.art:before,.art:after{translate:0 var(--drift,0px)}
+.art:after{translate:0 calc(var(--drift,0px)*.5)}
+.template .preview[role=button]{position:relative;cursor:zoom-in}
+.template .preview[role=button]:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.template .preview[role=button]:after{content:'⤢';position:absolute;bottom:7px;right:9px;color:var(--muted);font-size:18px}
+.frame-browser .template{transition:rotate .22s,translate .3s,background-color .3s,box-shadow .3s}
+#frameZoom{padding:0;border:0;border-radius:20px;margin:auto;color:var(--ink);background:var(--paper);width:min(92vw,580px);max-height:94dvh}
+#frameZoom::backdrop{background:#14100dc7;backdrop-filter:blur(6px)}
+html:has(#frameZoom[open]){overflow:hidden}
+#frameZoom .zoom-stage{display:grid;place-items:center;padding:24px;background:#ebe4db}
+.dark #frameZoom .zoom-stage{background:#302c2b}
+#frameZoom .frame-thumb{width:min(72vw,45vh,430px);height:auto;aspect-ratio:5/6}
+#frameZoom canvas{display:block;max-width:100%;max-height:56vh;width:auto;height:auto;box-shadow:0 6px 16px #20140c25}#frameZoom .zoom-close{position:absolute;right:12px;top:12px;z-index:1;background:var(--paper);color:inherit;border:1px solid var(--line);border-radius:50%;width:42px;height:42px;font:24px Arial;cursor:pointer}
+.zoom-stage{grid-template-columns:minmax(0,1fr)}.zoom-copy{text-align:center;padding:20px}.zoom-copy h3{margin:0;font:28px Georgia}.zoom-copy p{font-size:14px;color:var(--muted);margin:9px auto 16px}
+.frame-thumb.waiting,.virtual-box.loading .virtual-note,#peopleTool.loading #peopleNote{background-image:linear-gradient(110deg,#8882 25%,#aaa5 45%,#8882 65%)!important;background-size:250% 100%!important;animation:boothShine 1.4s linear infinite;border-radius:6px}
+#peopleTool.loading #peopleNote,.virtual-box.loading .virtual-note{padding:6px}
+@keyframes boothShine{to{background-position:-250% 0}}
+@media(max-width:760px){
+ #how{display:block}#how .heading{position:static;text-align:center;margin-bottom:32px}
+ #how .step{padding:20px;min-height:185px}#how .step h3{font-size:25px}
+ .booth-band{padding:10px 5%;gap:8px}.booth-band strong{padding-right:9px;font-size:12px}.booth-roll{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce),(max-height:440px){
+ #how .step,#how .heading{position:static}#how .steps{gap:14px;padding:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .booth-roll,.frame-thumb.waiting,.virtual-box.loading .virtual-note,#peopleTool.loading #peopleNote{animation:none}
+ .booth-band button{display:none}
+}
 </style></head>
 <body>
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -293,7 +345,7 @@ html.dark{color-scheme:dark;--paper:#1b1b1e;--ink:#f7efe6;--muted:#c4bab1;--line
 <header class="site-header"><div class="brand"><a class="brand-main" href="#home"><img class="brand-mark" src="./oby-logo.svg" alt="OBY logo"><span class="brand-name">OBY <b>PHOTOBOOTH</b></span></a><span class="brand-by">by <a href="https://smile2628.github.io/oby-network/" target="_blank" rel="noopener noreferrer">OBY NETWORK</a></span></div><nav class="nav"><button type="button" id="themeToggle" aria-label="Dark mode" title="Dark mode" aria-pressed="false"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M21 13a9 9 0 1 1-10-10 7.5 7.5 0 0 0 10 10Z"/><g><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button><a href="#how">How it works</a><a href="#templates">Templates</a><a class="btn" href="#studio">Open booth ↗</a></nav></header>
 <main id="home">
 <section class="hero wrap"><div><div class="eyebrow">ONLINE PHOTOBOOTH EXPERIENCE</div><h1>Little moments,<br><em>lasting</em> memories</h1><p class="desc">A simple space to take pictures, play with your favorite frames, and keep the moments that matter.</p><div class="actions"><a class="btn" href="#studio">Start photobooth ↗</a></div></div><div class="art"><div class="hero-print"><div class="strip"><small>OBY PHOTOBOOTH</small><div class="sample"></div><div class="sample"></div><div class="sample"></div><footer>CAPTURE YOUR MOMENTS</footer></div></div></div></section>
-<section class="section wrap" id="how"><div class="heading"><div class="eyebrow">EASY AS ONE, TWO, THREE</div><h2>Made for the moments<br>in <em>between</em></h2><p>No complicated setup. Just you, your camera, and a moment worth keeping.</p></div><div class="steps"><article class="step"><h3>Take your shot</h3><p>Open the camera, find your angle, and take as many pictures as you like.</p></article><article class="step"><h3>Make it yours</h3><p>Choose a photo layout and give your pictures a little personality.</p></article><article class="step"><h3>Keep the memory</h3><p>Preview your creation and save the final image to your device.</p></article></div></section>
+<div class="booth-band"><strong><span id="frameCount">100</span> Templates</strong><div class="booth-window" aria-hidden="true"><div class="booth-roll"></div></div><button type="button" aria-label="Pause template names">Ⅱ</button></div><section class="section wrap" id="how"><div class="heading"><div class="eyebrow">EASY AS ONE, TWO, THREE</div><h2>Made for the moments<br>in <em>between</em></h2><p>No complicated setup. Just you, your camera, and a moment worth keeping.</p></div><div class="steps"><article class="step"><h3>Take your shot</h3><p>Open the camera, find your angle, and take as many pictures as you like.</p></article><article class="step"><h3>Make it yours</h3><p>Choose a photo layout and give your pictures a little personality.</p></article><article class="step"><h3>Keep the memory</h3><p>Preview your creation and save the final image to your device.</p></article></div></section>
 <section class="section wrap" id="templates"><div class="heading"><div class="eyebrow">FIND YOUR FRAME</div><h2>One moment,<br><em>many ways</em></h2><p>Pick a style that feels like you.</p></div><div class="templates"><article class="template"><div class="preview"><div class="mini"><i></i><i></i><i></i></div></div><h3>Korean Booth Strip</h3><p>The iconic vertical booth-photo trend</p></article><article class="template"><div class="preview"><canvas class="mini" style="width:auto;height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" data-print="polaroid" aria-hidden="true"></canvas></div><h3>Retro Polaroid</h3><p>Instant-photo frames with a nostalgic vibe</p></article><article class="template"><div class="preview"><canvas class="mini" style="width:auto;height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" data-print="vintage" aria-hidden="true"></canvas></div><h3>Kodak Film Look</h3><p>Warm analog tones and film-inspired colors</p></article><article class="template"><div class="preview"><canvas class="mini" style="width:auto;height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" data-print="grid" aria-hidden="true"></canvas></div><h3>Photo Dump Grid</h3><p>A social-ready collage for your photo dump</p></article><article class="template"><div class="preview"><canvas class="mini" style="width:auto;height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" data-print="film" aria-hidden="true"></canvas></div><h3>35mm Film Roll</h3><p>A vintage film-strip inspired layout</p></article><article class="template"><div class="preview"><canvas class="mini" style="width:auto;height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" data-print="photocard" aria-hidden="true"></canvas></div><h3>K-Pop Photocard</h3><p>A collectible-style portrait card</p></article><article class="template"><div class="preview"><canvas class="mini" style="width:auto;height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" data-print="postcard" aria-hidden="true"></canvas></div><h3>Travel Postcard</h3><p>A snapshot styled like a travel memory</p></article><article class="template"><div class="preview"><canvas class="mini" style="width:auto;height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" data-print="four" aria-hidden="true"></canvas></div><h3>Four-Photo Dump</h3><p>Four favorite moments in one clean layout</p></article><article class="template"><div class="preview"><canvas class="mini" style="width:auto;height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" data-print="korean" aria-hidden="true"></canvas></div><h3>Life4Cuts Booth</h3><p>The popular four-frame photo booth style</p></article><article class="template"><div class="preview"><canvas class="mini" style="width:auto;height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" data-print="scrapbook" aria-hidden="true"></canvas></div><h3>Scrapbook Core</h3><p>Layered paper, cute details and memory-board vibes</p></article><article class="template"><div class="preview"><canvas class="mini" style="width:auto;height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" data-print="magazine" aria-hidden="true"></canvas></div><h3>Editorial Cover</h3><p>A bold portrait with magazine-inspired styling</p></article><article class="template"><div class="preview"><canvas class="mini" data-print="y2k" style="height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" aria-hidden="true"></canvas></div><h3>Y2K Cyber Flash</h3><p>Glossy colors and playful retro-digital energy</p></article><article class="template"><div class="preview"><canvas class="mini" data-print="mood" style="height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" aria-hidden="true"></canvas></div><h3>Pinterest Moodboard</h3><p>A curated collage with soft aesthetic tones</p></article><article class="template"><div class="preview"><canvas class="mini" data-print="diary" style="height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" aria-hidden="true"></canvas></div><h3>Memory Journal</h3><p>A journal-inspired page for everyday memories</p></article><article class="template"><div class="preview"><canvas class="mini" data-print="comic" style="height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" aria-hidden="true"></canvas></div><h3>Comic Pop</h3><p>Punchy panels with a playful pop-art feel</p></article><article class="template"><div class="preview"><canvas class="mini" data-print="editorial" style="height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" aria-hidden="true"></canvas></div><h3>Minimalist Print</h3><p>A simple, polished gallery-style photo layout</p></article><article class="template"><div class="preview"><canvas class="mini" data-print="oval" style="height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" aria-hidden="true"></canvas></div><h3>Oval Portrait</h3><p>Gilded frames with star accents</p></article><article class="template"><div class="preview"><canvas class="mini" data-print="arch" style="height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" aria-hidden="true"></canvas></div><h3>Arch Gallery</h3><p>Soft arches in warm stone colors</p></article><article class="template"><div class="preview"><canvas class="mini" data-print="circles" style="height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" aria-hidden="true"></canvas></div><h3>Circle Moments</h3><p>Circular prints with dotted borders</p></article><article class="template"><div class="preview"><canvas class="mini" data-print="heart" style="height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" aria-hidden="true"></canvas></div><h3>Heart Collage</h3><p>Stitched hearts in blush pink</p></article><article class="template"><div class="preview"><canvas class="mini" data-print="ticket" style="height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" aria-hidden="true"></canvas></div><h3>Photo Ticket</h3><p>Perforated keepsake tickets</p></article><article class="template"><div class="preview"><canvas class="mini" data-print="story" style="height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" aria-hidden="true"></canvas></div><h3>Story Poster</h3><p>A cover photo with a supporting photo strip</p></article><article class="template"><div class="preview"><canvas class="mini" data-print="mini" style="height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" aria-hidden="true"></canvas></div><h3>Mini Prints</h3><p>Numbered prints with a color palette</p></article><article class="template"><div class="preview"><canvas class="mini" data-print="mosaic" style="height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" aria-hidden="true"></canvas></div><h3>Masonry Mood</h3><p>A staggered photo collage</p></article><article class="template"><div class="preview"><canvas class="mini" data-print="tilt" style="height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" aria-hidden="true"></canvas></div><h3>Tilted Prints</h3><p>Angled snapshots with pastel tape</p></article><article class="template"><div class="preview"><canvas class="mini" data-print="kawaii" style="height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" aria-hidden="true"></canvas></div><h3>Kawaii Sweetheart</h3><p>Soft pink frames with tiny heart details</p></article><article class="template"><div class="preview"><canvas class="mini" data-print="flower" style="height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" aria-hidden="true"></canvas></div><h3>Flower Garden</h3><p>A cheerful floral frame for happy moments</p></article><article class="template"><div class="preview"><canvas class="mini" data-print="cloud" style="height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" aria-hidden="true"></canvas></div><h3>Cloud Nine</h3><p>A dreamy sky-blue frame with cloud accents</p></article><article class="template"><div class="preview"><canvas class="mini" data-print="ribbon" style="height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" aria-hidden="true"></canvas></div><h3>Ribbon Memories</h3><p>A cute keepsake frame finished with a bow</p></article><article class="template"><div class="preview"><canvas class="mini" data-print="diamond" style="height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" aria-hidden="true"></canvas></div><h3>Diamond Pop</h3><p>A bold diamond-shaped photo frame</p></article><article class="template"><div class="preview"><canvas class="mini" data-print="hexagon" style="height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" aria-hidden="true"></canvas></div><h3>Hexa Frame</h3><p>A geometric six-sided snapshot</p></article><article class="template"><div class="preview"><canvas class="mini" data-print="star" style="height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" aria-hidden="true"></canvas></div><h3>Starburst Snap</h3><p>A playful burst-shaped photo frame</p></article><article class="template"><div class="preview"><canvas class="mini" data-print="denim" style="height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" aria-hidden="true"></canvas></div><h3>Denim Film Strip</h3><p>A nostalgic camera-film frame on denim</p></article><article class="template"><div class="preview"><canvas class="mini" data-print="polkadot" style="height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" aria-hidden="true"></canvas></div><h3>Polka Dot Diary</h3><p>Playful dots with vintage paper frames</p></article><article class="template"><div class="preview"><canvas class="mini" data-print="airmail" style="height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" aria-hidden="true"></canvas></div><h3>Airmail Memories</h3><p>A classic postcard with airmail details</p></article><article class="template"><div class="preview"><canvas class="mini" data-print="scrapbook2" style="height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" aria-hidden="true"></canvas></div><h3>Vintage Scrapbook</h3><p>Layered paper, washi tape and little doodles</p></article><article class="template"><div class="preview"><canvas class="mini" data-print="pastel" style="height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" aria-hidden="true"></canvas></div><h3>Pastel Memory Card</h3><p>Soft pastel colors and a keepsake border</p></article><article class="template"><div class="preview"><canvas class="mini" data-print="coquette" style="height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" aria-hidden="true"></canvas></div><h3>Coquette Bow</h3><p>Soft pink ribbons and delicate details</p></article><article class="template"><div class="preview"><canvas class="mini" data-print="gingham" style="height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" aria-hidden="true"></canvas></div><h3>Gingham Picnic</h3><p>A sweet picnic-check pattern</p></article><article class="template"><div class="preview"><canvas class="mini" data-print="newspaper" style="height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" aria-hidden="true"></canvas></div><h3>Daily Newspaper</h3><p>Editorial black-and-white photo page</p></article><article class="template"><div class="preview"><canvas class="mini" data-print="contact" style="height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" aria-hidden="true"></canvas></div><h3>Contact Sheet</h3><p>Classic camera roll contact-sheet style</p></article><article class="template"><div class="preview"><canvas class="mini" data-print="cherry" style="height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" aria-hidden="true"></canvas></div><h3>Cherry Cola</h3><p>Cherry-red accents with a sweet retro mood</p></article><article class="template"><div class="preview"><canvas class="mini" data-print="cd" style="height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" aria-hidden="true"></canvas></div><h3>Dreamy CD</h3><p>Y2K-inspired shiny lavender keepsake</p></article><article class="template"><div class="preview"><canvas class="mini" data-print="lace" style="height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" aria-hidden="true"></canvas></div><h3>Lace Doily</h3><p>Delicate vintage lace-inspired edges</p></article><article class="template"><div class="preview"><canvas class="mini" data-print="stickerdiary" style="height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" aria-hidden="true"></canvas></div><h3>Sticker Diary</h3><p>Playful pastel doodles around your photo</p></article><article class="template"><div class="preview"><canvas class="mini" data-print="musicstrip" style="height:auto;max-width:92%;max-height:114px;padding:0;background:transparent;display:block" aria-hidden="true"></canvas></div><h3>Music Memories Strip</h3><p>A photo strip styled like a music player</p></article><article class="template"><div class="preview"><canvas aria-hidden="true" class="mini" data-demo="pack-cinema" style="width:auto;height:116px;padding:0"></canvas></div><h3>Cinema Ticket Strip</h3><p>Movie tickets with perforated edges</p></article><article class="template"><div class="preview"><canvas aria-hidden="true" class="mini" data-demo="pack-receipt" style="width:auto;height:116px;padding:0"></canvas></div><h3>Receipt Strip</h3><p>A thermal print with a barcode finish</p></article><article class="template"><div class="preview"><canvas aria-hidden="true" class="mini" data-demo="pack-game" style="width:auto;height:116px;padding:0"></canvas></div><h3>Retro Game Strip</h3><p>Pixel hearts and handheld controls</p></article><article class="template"><div class="preview"><canvas aria-hidden="true" class="mini" data-demo="pack-passport" style="width:auto;height:116px;padding:0"></canvas></div><h3>Passport Strip</h3><p>Travel stamps on a passport page</p></article><article class="template"><div class="preview"><canvas aria-hidden="true" class="mini" data-demo="pack-postage" style="width:auto;height:116px;padding:0"></canvas></div><h3>Postage Stamp Strip</h3><p>A collection of perforated stamps</p></article><article class="template"><div class="preview"><canvas aria-hidden="true" class="mini" data-demo="pack-mixtape" style="width:auto;height:116px;padding:0"></canvas></div><h3>Mixtape Strip</h3><p>Cassette reels and analog stripes</p></article><article class="template"><div class="preview"><canvas aria-hidden="true" class="mini" data-demo="pack-desktop" style="width:auto;height:116px;padding:0"></canvas></div><h3>Retro Computer Strip</h3><p>Pastel windows with pixel cursors</p></article><article class="template"><div class="preview"><canvas aria-hidden="true" class="mini" data-demo="pack-teddy" style="width:auto;height:116px;padding:0"></canvas></div><h3>Teddy Plush Strip</h3><p>Soft teddy bears and stitched borders</p></article><article class="template"><div class="preview"><canvas aria-hidden="true" class="mini" data-demo="pack-vending" style="width:auto;height:116px;padding:0"></canvas></div><h3>Vending Machine Strip</h3><p>Candy-colored shelves and buttons</p></article><article class="template"><div class="preview"><canvas aria-hidden="true" class="mini" data-demo="pack-letter" style="width:auto;height:116px;padding:0"></canvas></div><h3>Love Letter Strip</h3><p>Folded stationery and wax seals</p></article></div></section>
 <section class="studio" id="studio"><div class="wrap"><div class="heading"><div class="eyebrow">YOUR PERSONAL PHOTO SPACE</div><h2>Let's take a <em>moment</em></h2><p>Allow camera access, then capture as many photos as you like.</p></div><div class="studio-grid"><div class="panel" id="cameraPanel"><div class="camera-stage"><video id="video" autoplay playsinline muted></video><canvas hidden id="virtualLive" aria-hidden="true"></canvas><div id="liveSignature" aria-hidden="true" hidden></div><div class="live-frame theme-classic" id="liveFrame"></div><div class="camera-placeholder" id="placeholder">Your camera goes here<small>Press Start Camera and allow access</small></div><div class="camera-top"><span>OBY PHOTOBOOTH</span><span id="live">READY</span></div><div class="count" id="count"></div></div><div id="cameraExtras"><label for="liveFilter">LIVE FILTER</label><select id="liveFilter"></select><button type="button" id="soundToggle" aria-label="Countdown and shutter sound" aria-pressed="false">Sound off</button><button type="button" id="cancelRetake" hidden></button></div><div class="virtual-box"><label for="virtualCamera">VIRTUAL BACKGROUND</label><div class="virtual-row"><select class="virtual-choice" id="virtualCamera"><option value="">Original</option><option value="blur">Blur</option><option value="0">Bali Beach</option><option value="1">Mountains</option><option value="2">Photo Studio</option><option value="3">Cozy Room</option><option value="clear">Transparent</option><option value="custom" hidden>My background</option></select><button type="button" class="virtual-upload">Upload +</button></div><small role="status" class="virtual-note">Untuk semua foto · AI dimuat saat efek dipilih.</small></div><input id="virtualFile" type="file" accept="image/png,image/jpeg,image/webp" hidden><div class="camera-controls"><div><label for="timer">COUNTDOWN</label><br><select id="timer"><option value="0">Off</option><option value="3" selected>3 seconds</option><option value="5">5 seconds</option><option value="10">10 seconds</option></select></div><div><label for="burst">BURST</label><br><select id="burst"><option value="1">1 photo</option><option value="3">3 photos</option><option value="5">5 photos</option></select></div><button class="shutter" id="capture" disabled aria-label="Ambil foto"><span></span></button><button class="btn" id="start">Start Camera ↗</button></div><div class="actions"><button class="btn" id="switch" disabled>Switch camera ↔</button><label class="btn light" for="photoUpload">Add photos +</label><input id="photoUpload" type="file" accept="image/*" multiple hidden><button class="btn" id="stop" disabled>Stop</button><button type="button" id="expandCamera" aria-pressed="false">Fullscreen</button></div><p class="notice">Your photos stay in this browser. They are not uploaded to a server. Camera access requires HTTPS or localhost.</p><p class="status" id="status" role="status"></p></div><aside class="panel"><div class="gallery-head"><div><div class="eyebrow">YOUR SESSION</div><h3>Your shots <span id="total">0</span></h3></div><button class="text-link" id="clear" disabled>Clear all</button></div><p class="notice">Drag the grip or use the arrows to reorder photos.</p><div class="session-actions"><button type="button" data-history="undo" disabled>↶ Undo</button><button type="button" data-history="redo" disabled>↷ Redo</button></div><p class="status" id="shotStatus" role="status"></p><div class="gallery" id="gallery" data-lenis-prevent><div class="empty" id="empty">＋<br>Your photo collection<br>will appear here.</div></div><button class="btn" id="toEditor" disabled>Continue to editor →</button>
 <div class="gif-tools"><label for="gifSpeed">GIF SPEED</label><select id="gifSpeed"><option value="25">Fast · 0.25 s</option><option value="50" selected>Normal · 0.5 s</option><option value="100">Slow · 1 s</option></select><button type="button" id="saveGif" disabled>Download GIF ↓</button></div>
@@ -363,7 +415,7 @@ const virtual=(()=>{
  const canvas=()=>document.createElement('canvas'),input=canvas(),mask=canvas(),frame=canvas(),small=canvas();
  let engine,loading,album,custom=null,mode='',serial=0,timer=0,working=false,outputs=new WeakMap(),fileVersion=0;
  const masks=new WeakMap();
- function notice(msg){document.querySelectorAll('.virtual-note').forEach(el=>el.textContent=msg)}
+ function notice(msg){document.querySelectorAll(".virtual-box").forEach(el=>el.classList.toggle("loading",working));document.querySelectorAll('.virtual-note').forEach(el=>el.textContent=msg)}
  function sync(){
   fields.forEach(el=>{el.value=mode;el.querySelector('[value=custom]').hidden=!custom});
   $('saveCutout').hidden=mode!=='clear'||!photos.length;
@@ -540,7 +592,7 @@ const peopleTool=(()=>{
  run.onclick=async()=>{
   const index=+$('photoPick').value,im=images[index];
   if(!im||run.disabled)return;
-  const id=++version;run.disabled=true;list.replaceChildren();
+  const id=++version;run.disabled=true;panel.classList.add("loading");list.replaceChildren();
   note.textContent='Memuat BodyPix untuk foto '+(index+1)+'…';
   try{
    await im.decode();const net=await network();if(id!==version)return;
@@ -563,7 +615,7 @@ const peopleTool=(()=>{
    });
    note.textContent=result.length?'Foto '+(index+1)+' · '+result.length+' orang terdeteksi. Ketuk hasil untuk mengunduh PNG.':'Orang belum terdeteksi. Coba foto yang lebih terang dengan wajah terlihat jelas.'
   }catch(e){if(id===version)note.textContent='BodyPix belum bisa memproses foto. Cek koneksi atau coba foto lain. Foto asli tetap tersedia.'}
-  finally{run.disabled=false}
+  finally{run.disabled=false;panel.classList.remove("loading")}
  };
  return {reset}
 })();
@@ -2429,33 +2481,6 @@ function collectionPrint(c,id,n,bg,caption,grid,put){
  }
  if(caption){g.textAlign='center';g.textBaseline='middle';g.font=captionStyle('italic 34px Georgia');g.fillStyle=ink;g.fillText(caption,W/2,H-75,W-136)}
 }
-function draw(mode){
- const before=mode==='before'&&photos.length>0;
- $('beforePhoto').setAttribute('aria-pressed',String(before));
- $('afterPhoto').setAttribute('aria-pressed',String(!before));
- $('beforePhoto').disabled=$('afterPhoto').disabled=!photos.length;
- let c=(exportTarget||$('result')),ctx=c.getContext('2d'),bg=$('background').value,caption=$('caption').value.trim(),n=photos.length,ink=readableText(bg);const photoFor=(index)=>{let im=images[index];if(!im&&photos[index]){im=new Image();images[index]=im;im.onload=()=>draw();im.onerror=()=>say('Ada foto yang gagal dimuat. Coba unggah ulang foto tersebut.');im.src=photos[index]}if(im&&!im.complete){im.addEventListener('load',()=>draw(),{once:true});return null}return im&&im.naturalWidth>0?im:null};if(!n){c.width=900;c.height=1200;ctx.fillStyle=bg;ctx.fillRect(0,0,c.width,c.height);paintBackdrop(c);ctx.fillStyle=ink;ctx.textAlign='center';ctx.font='28px Georgia';ctx.fillText('Your photos will appear here',450,600);drawStickers(ctx,c);return}
-if(layout.startsWith('new-')){
- const shots=photos.map((_,i)=>photoFor(i));
- if(shots.some(im=>!im))return;
- collectionPrint(c,+layout.slice(4),n,bg,caption,$('gridSize').value,(i,x,y,w,h)=>crop(shots[i],x,y,w,h));
- drawStickers(ctx,c);return
-}
-// Original music-player-themed strip; controls are decorative in the exported photo.
-if(layout.startsWith('pack-')){
- const shots=photos.map((_,i)=>photoFor(i));
- if(shots.some(im=>!im))return;
- keepsakeStrip(c,layout,n,bg,caption,(i,x,y,w,h)=>crop(shots[i],x,y,w,h));
- drawStickers(ctx,c);return
-}
-if(layout==='musicstrip'){
-  const shots=photos.map((_,i)=>photoFor(i));
-  if(shots.some(im=>!im))return;
-  renderPrint(c,layout,n,bg,caption,null,(i,x,y,w,h)=>crop(shots[i],x,y,w,h));
-  drawStickers(ctx,c);return
-}
-// Stable renderer for the nine newer templates. It deliberately uses direct image crops
-// so a decorative clipping path cannot prevent photos from appearing.
 const characterStripThemes={
  cartoon:['Cartoon Club','#ffe1eb','#8c3656','#f67597','#ffcd54','cat frog panda'],
  hero:['HERO SQUAD','#1b3257','#162441','#f45446','#ffd65e','comet owl bot'],
@@ -2464,9 +2489,8 @@ const characterStripThemes={
  comicfriends:['COMIC SIDEKICKS','#ffdb62','#27213e','#eb5267','#52cde4','owl comet hamster'],
  magic:['Magic Crew','#e5ddff','#54347d','#a77ce4','#ff9fbf','unicorn cat frog']
 };
-if(Object.hasOwnProperty.call(characterStripThemes,layout)){
- const shots=photos.map((_,i)=>photoFor(i));
- if(shots.some(im=>!im))return;
+function renderCharacter(c,layout,n,bg,caption,put){
+ const ctx=c.getContext('2d');
  const [title,paper,edge,accent,pop,cast]=characterStripThemes[layout],friends=cast.split(' ');
  const dark=layout==='hero'||layout==='space',bold=layout==='hero'||layout==='comicfriends';
  const milk='#fffdf4',black='#33263d',pink='#ff99a2',gold='#ffcf53',mint='#86e7ce';
@@ -2606,7 +2630,7 @@ if(Object.hasOwnProperty.call(characterStripThemes,layout)){
   box(172,y-6,566,446,R+10,edge);
   box(167,y-13,566,446,R+10,i%2?pop:accent,edge,5);
   box(175,y-5,550,430,R+4,milk);
-  ctx.save();ctx.beginPath();ctx.roundRect(180,y,540,420,R);ctx.clip();crop(shots[i],180,y,540,420);ctx.restore();
+  ctx.save();ctx.beginPath();ctx.roundRect(180,y,540,420,R);ctx.clip();put(i,180,y,540,420);ctx.restore();
   if(layout==='animal'){ctx.setLineDash([7,8]);box(173,y-7,554,434,R+4,null,edge,2);ctx.setLineDash([])}
   if(layout==='hero')for(const d of [-1,1])for(let j=0;j<3;j++)local(450+d*358,y+185+j*24,1,d*.08,()=>poly([[-24,-8],[25,-8],[17,5],[-32,5]],j===0?pop:accent));
   for(const d of [-1,1]){
@@ -2625,7 +2649,40 @@ if(Object.hasOwnProperty.call(characterStripThemes,layout)){
   box(146,fy-23,608,46,23,dark?edge:milk);
   ctx.font=captionStyle('bold 25px Arial, sans-serif');ctx.fillStyle=dark?milk:edge;ctx.fillText(caption,450,fy+1,570)
  }else for(const d of [-1,0,1])star(450+d*41,fy,d?8:16,dark?pop:accent,5,.5);
- ctx.restore();drawStickers(ctx,c);return;
+ ctx.restore();
+}
+function draw(mode){
+ const before=mode==='before'&&photos.length>0;
+ $('beforePhoto').setAttribute('aria-pressed',String(before));
+ $('afterPhoto').setAttribute('aria-pressed',String(!before));
+ $('beforePhoto').disabled=$('afterPhoto').disabled=!photos.length;
+ let c=(exportTarget||$('result')),ctx=c.getContext('2d'),bg=$('background').value,caption=$('caption').value.trim(),n=photos.length,ink=readableText(bg);const photoFor=(index)=>{let im=images[index];if(!im&&photos[index]){im=new Image();images[index]=im;im.onload=()=>draw();im.onerror=()=>say('Ada foto yang gagal dimuat. Coba unggah ulang foto tersebut.');im.src=photos[index]}if(im&&!im.complete){im.addEventListener('load',()=>draw(),{once:true});return null}return im&&im.naturalWidth>0?im:null};if(!n){c.width=900;c.height=1200;ctx.fillStyle=bg;ctx.fillRect(0,0,c.width,c.height);paintBackdrop(c);ctx.fillStyle=ink;ctx.textAlign='center';ctx.font='28px Georgia';ctx.fillText('Your photos will appear here',450,600);drawStickers(ctx,c);return}
+if(layout.startsWith('new-')){
+ const shots=photos.map((_,i)=>photoFor(i));
+ if(shots.some(im=>!im))return;
+ collectionPrint(c,+layout.slice(4),n,bg,caption,$('gridSize').value,(i,x,y,w,h)=>crop(shots[i],x,y,w,h));
+ drawStickers(ctx,c);return
+}
+// Original music-player-themed strip; controls are decorative in the exported photo.
+if(layout.startsWith('pack-')){
+ const shots=photos.map((_,i)=>photoFor(i));
+ if(shots.some(im=>!im))return;
+ keepsakeStrip(c,layout,n,bg,caption,(i,x,y,w,h)=>crop(shots[i],x,y,w,h));
+ drawStickers(ctx,c);return
+}
+if(layout==='musicstrip'){
+  const shots=photos.map((_,i)=>photoFor(i));
+  if(shots.some(im=>!im))return;
+  renderPrint(c,layout,n,bg,caption,null,(i,x,y,w,h)=>crop(shots[i],x,y,w,h));
+  drawStickers(ctx,c);return
+}
+// Stable renderer for the nine newer templates. It deliberately uses direct image crops
+// so a decorative clipping path cannot prevent photos from appearing.
+if(Object.hasOwnProperty.call(characterStripThemes,layout)){
+ const shots=photos.map((_,i)=>photoFor(i));
+ if(shots.some(im=>!im))return;
+ renderCharacter(c,layout,n,bg,caption,(i,x,y,w,h)=>crop(shots[i],x,y,w,h));
+ drawStickers(ctx,c);return
 }
 if(["y2k","mood","diary","comic","editorial","oval","arch","circles","heart","ticket","story","mini","mosaic","tilt","kawaii","flower","cloud","ribbon","diamond","hexagon","star","denim","polkadot","airmail","scrapbook2","pastel","coquette","gingham","newspaper","contact","cherry","cd","lace","stickerdiary"].includes(layout)){
  const shots=photos.map((_,i)=>photoFor(i));
@@ -2747,6 +2804,28 @@ $('download').onclick=()=>savePhoto(false);
 $('sharePhoto').onclick=()=>savePhoto(true);
 // Render the same layouts for both thumbnail sizes using the existing sample photos.
 function previewCollection(){
+ document.addEventListener('booth-preview',event=>{
+  const {id,stage}=event.detail;
+  if(!sheet.naturalWidth)return;
+  const c=document.createElement('canvas'),g=c.getContext('2d');
+  const put=(i,x,y,w,h)=>{
+   const k=Math.min(360/w,240/h),sw=w*k,sh=h*k;
+   g.drawImage(sheet,i%2*360+(360-sw)/2,Math.floor(i%6/2)*240+(240-sh)/2,sw,sh,x,y,w,h)
+  };
+  if(id.startsWith('new-')){
+   const key=Number(id.slice(4)),form=collection[key][1];
+   collectionPrint(c,key,form==='G'?4:form==='S'?2:1,'#f7f4ed','','2',put)
+  }else if(id.startsWith('pack-'))keepsakeStrip(c,id,2,'#f6f4ef','',put);
+  else if(Object.hasOwnProperty.call(characterStripThemes,id))renderCharacter(c,id,2,'#f7f4ed','',put);
+  else if(id==='strip'){
+   c.width=900;c.height=1626;g.fillStyle='#fffdf8';g.fillRect(0,0,900,1626);
+   for(let i=0;i<3;i++)put(i,45,45+i*518,810,500)
+  }else{
+   const count=['four','korean','grid','comic','heart','circles','story','mosaic','mini','tilt','contact','newspaper'].includes(id)?4:['scrapbook','film','vintage','mood','arch','musicstrip'].includes(id)?2:1;
+   renderPrint(c,id,count,'#eee9df',id==='musicstrip'?'Music Memories':'','2',put)
+  }
+  stage.replaceChildren(c)
+ });
  const sheet=new Image();
  function render(){
   const ids=Object.keys(collection);
@@ -2762,7 +2841,7 @@ function previewCollection(){
      else{g.fillStyle=['#ddb594','#8dadb9','#c79caa','#abc9ae'][i];g.fillRect(x,y,w,h)}
     });
     const url=canvas.toDataURL('image/webp',.89);
-    document.querySelectorAll('.sample-'+id).forEach(t=>{t.style.background='url("'+url+'") center / contain no-repeat'})
+    document.querySelectorAll('.sample-'+id).forEach(t=>{t.classList.remove("waiting");t.style.background='url("'+url+'") center / contain no-repeat'})
    }finally{if(ids.length)setTimeout(next,0)}
   }
   next()
@@ -2818,7 +2897,7 @@ window.addEventListener('pagehide',stopTracks);$('liveFrame').classList.add('hid
   const thumb=el('span','frame-thumb');thumb.setAttribute('aria-hidden','true');
   if(button.dataset.form){thumb.classList.add('sample-'+id.slice(4));thumb.style.background='none'}
   thumb.style.setProperty('--tx',(i%8)*100/7+'%');thumb.style.setProperty('--ty',Math.floor(i/8)*100/7+'%');
-  card.querySelector('.preview').replaceChildren(thumb);
+  card.dataset.frameId=id;card.querySelector('.preview').replaceChildren(thumb);
   const wrap=el('div','frame-option');button.before(wrap);wrap.append(button);button.prepend(thumb.cloneNode());
   const hearts=[card,wrap].map(parent=>{
    const heart=el('button','frame-heart');heart.type='button';heart.setAttribute('aria-label','Favorite '+name);
@@ -2980,5 +3059,139 @@ if (!reduceMotion) {
     gsap.fromTo(shutter, { scale: .88 }, { scale: 1, duration: .5, ease: 'elastic.out(1, .45)' });
   });
 }
+</script>
+<dialog id="frameZoom" aria-labelledby="zoomTitle" data-lenis-prevent><div class="zoom-stage"></div><button type="button" class="zoom-close" aria-label="Close preview">×</button><div class="zoom-copy"><h3 id="zoomTitle"></h3><p id="zoomText"></p><button type="button" class="btn" id="zoomUse">Use template ↗</button></div></dialog><script>
+(()=>{
+ const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+ const motion=matchMedia('(prefers-reduced-motion: reduce)'),ok=()=>!motion.matches;
+ const cards=all('.templates .template'),options=all('#layouts [data-layout]');
+ const band=q('.booth-band'),roll=q('.booth-roll'),pause=band.querySelector('button');
+ const row=document.createElement('span');
+ for(const i of [1,4,8,14,21,30,43,61,94,99]){
+  const name=document.createElement('i');name.textContent=options[i]?.textContent.trim()||'';row.append(name)
+ }
+ roll.append(row,row.cloneNode(true));
+ pause.onclick=()=>{
+  const paused=band.classList.toggle('paused');pause.textContent=paused?'▶':'Ⅱ';
+  pause.setAttribute('aria-label',paused?'Play template names':'Pause template names')
+ };
+ all('#how .step').forEach((step,i)=>step.dataset.step='0'+(i+1)+' / 03');
+ function once(el,fn){
+  if(!window.IntersectionObserver)return fn();
+  const obs=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){obs.disconnect();fn()}});
+  obs.observe(el)
+ }
+ if(window.IntersectionObserver)new IntersectionObserver(([e])=>band.classList.toggle('offscreen',!e.isIntersecting)).observe(band);
+ function ticker(el,value){
+  el.textContent=value;if(!ok()||!el.animate)return;
+  const digits=String(value).split('').map((v,i)=>{
+   const reel=document.createElement('span'),track=document.createElement('span');
+   reel.style.cssText='display:inline-block;height:1.15em;overflow:hidden;vertical-align:bottom';
+   track.style.cssText='display:block;white-space:pre;line-height:1.15em';
+   track.textContent=Array.from({length:9},(_,j)=>(+v+j+2)%10).join('\n');
+   track.style.transform='translateY(-88.888889%)';reel.append(track);
+   track.animate([{transform:'translateY(0)'},{transform:track.style.transform}],{duration:570+i*100,easing:'cubic-bezier(.2,.6,.2,1)'});
+   return reel
+  });
+  el.replaceChildren(...digits);setTimeout(()=>{if(el.firstChild===digits[0])el.textContent=value},900)
+ }
+ const count=q('#frameCount');count.textContent=options.length;
+ once(band,()=>ticker(count,options.length));
+ const total=q('#total');
+ // Animate a visual copy so session counters remain plain text.
+ const sessionWatch=new MutationObserver(()=>{
+  const value=total.textContent.trim();if(!ok()||!total.animate||!/^\d+$/.test(value))return;
+  total.parentElement.querySelector('.rolling-count')?.remove();
+  const copy=document.createElement('span');copy.className='rolling-count';copy.setAttribute('aria-hidden','true');
+  total.after(copy);total.style.display='none';ticker(copy,value);
+  setTimeout(()=>{if(copy.isConnected){copy.remove();total.style.display=''}},900)
+ });
+ sessionWatch.observe(total,{childList:true});
+ const title=q('.brand-main .brand-name'),word=title.querySelector('b'),original=word.textContent;
+ title.setAttribute('aria-label','OBY PHOTOBOOTH');
+ let scrambling=false;
+ function scramble(){
+  if(!ok()||scrambling)return;
+  scrambling=true;const t=performance.now();
+  const id=setInterval(()=>{
+   const n=Math.floor((performance.now()-t)/50);
+   if(n>=original.length||!ok()){clearInterval(id);word.textContent=original;scrambling=false;return}
+   word.textContent=original.slice(0,n)+original.slice(n).replace(/./g,()=> 'OBYPH0T8'[Math.floor(Math.random()*8)])
+  },42)
+ }
+ title.addEventListener('pointerenter',scramble);scramble();
+ function follow(el,tilt){
+  let frame=0;
+  const reset=()=>{cancelAnimationFrame(frame);el.style.rotate='';el.style.translate=''};
+  function move(e){
+   if(!ok()||e.target.closest('.frame-heart'))return reset();
+   cancelAnimationFrame(frame);
+   frame=requestAnimationFrame(()=>{
+    const r=el.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
+    if(tilt)el.style.rotate=(-y/r.height)+' '+(x/r.width)+' 0 '+Math.min(5,Math.hypot(x/r.width,y/r.height)*10)+'deg';
+    else el.style.translate=Math.max(-6,Math.min(6,x*.08))+'px '+Math.max(-4,Math.min(4,y*.16))+'px'
+   })
+  }
+  el.addEventListener('pointermove',move,{passive:true});el.addEventListener('pointerdown',move,{passive:true});
+  for(const type of ['pointerleave','pointercancel','pointerup','blur'])el.addEventListener(type,reset)
+ }
+ for(const btn of all('.hero .btn,#download,#start'))follow(btn,false);
+ const art=q('.art');let queued=false;
+ addEventListener('scroll',()=>{
+  if(queued||!ok())return;queued=true;requestAnimationFrame(()=>{
+   queued=false;const r=art.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)art.style.setProperty('--drift',Math.min(58,scrollY*.1)+'px')
+  })
+ },{passive:true});
+ const dialog=q('#frameZoom'),stage=q('.zoom-stage'),close=q('.zoom-close'),use=q('#zoomUse');
+ let from,large,closing=false;
+ function travel(back){
+  if(!ok()||!large.animate)return;
+  const r=from.getBoundingClientRect(),z=large.getBoundingClientRect();
+  if(!r.width||!z.width)return;
+  const dx=r.left+r.width/2-z.left-z.width/2,dy=r.top+r.height/2-z.top-z.height/2;
+  return large.animate([{transform:'translate('+dx+'px,'+dy+'px) scale('+r.width/z.width+')'},{transform:'none'}],
+   {duration:back?230:420,direction:back?'reverse':'normal',easing:'cubic-bezier(.22,.8,.25,1)'})
+ }
+ function dismiss(){
+  if(closing)return;closing=true;
+  const done=()=>{dialog.close();closing=false};
+  const a=travel(true);if(a)a.finished.then(done,done);else done()
+ }
+ close.onclick=dismiss;dialog.oncancel=e=>{e.preventDefault();dismiss()};
+ dialog.onclick=e=>{if(e.target===dialog)dismiss()};
+ const sheet=new Image();
+ sheet.onload=sheet.onerror=()=>all('.sprite-wait').forEach(el=>el.classList.remove('waiting','sprite-wait'));
+ all('.frame-thumb').forEach(el=>{
+  el.classList.add('waiting');
+  if(!el.className.includes('sample-'))el.classList.add('sprite-wait')
+ });
+ sheet.src='./oby-frame-samples.webp';
+ setTimeout(()=>all('.frame-thumb.waiting').forEach(el=>el.classList.remove('waiting')),8000);
+ cards.forEach(card=>{
+  follow(card,true);
+  const preview=card.querySelector('.preview'),thumb=preview.querySelector('.frame-thumb');
+  if(!thumb||!dialog.showModal)return;
+  const label=card.querySelector('h3').textContent;
+  preview.tabIndex=0;preview.setAttribute('role','button');preview.setAttribute('aria-label','Preview '+label);
+  preview.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();preview.click()}};
+  preview.onclick=()=>{
+   if(dialog.open)return;
+   from=thumb;large=thumb.cloneNode();stage.replaceChildren(large);
+   q('#zoomTitle').textContent=label;q('#zoomText').textContent=card.querySelector('p').textContent;
+   document.dispatchEvent(new CustomEvent('booth-preview',{detail:{id:card.dataset.frameId,stage}}));
+   large=stage.firstElementChild;dialog.showModal();travel(false);
+   use.onclick=()=>{
+    if(closing)return;
+    dialog.close();const button=options.find(b=>b.dataset.layout===card.dataset.frameId);
+    if(button)button.click();
+    q(q('#total').textContent==='0'?'#studio':'#editor').scrollIntoView({behavior:ok()?'smooth':'instant'})
+   }
+  }
+ });
+ // Keep off-screen content visible if an optional animation library fails.
+ for(const node of all('.frame-tools,.footer,.editor .heading + div,.frame-more')){
+  once(node,()=>{if(ok()&&node.animate)node.animate([{opacity:.4,translate:'0 16px'},{opacity:1,translate:'0 0'}],{duration:520,easing:'ease-out'})})
+ }
+})();
 </script>
 </body></html>
